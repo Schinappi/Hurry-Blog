@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="收藏 - DataHub">
   <div class="page-header">
     <h1 class="page-title">🔖 收藏</h1>
-    <p class="page-desc">你收藏的所有 Repo 及其评论</p>
+    <p class="page-desc">你收藏的所有 Repo 及 AI 总结</p>
   </div>
 
   <div class="filter-bar">
@@ -22,7 +22,7 @@ import Layout from '../layouts/Layout.astro';
 <style>
   .repo-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
     gap: 16px;
   }
   .repo-card {
@@ -41,7 +41,7 @@ import Layout from '../layouts/Layout.astro';
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
   .repo-card-title {
     flex: 1;
@@ -78,11 +78,32 @@ import Layout from '../layouts/Layout.astro';
     padding-top: 16px;
     border-top: 1px solid var(--border);
   }
-  .comments-title {
-    font-size: 13px;
-    font-weight: 600;
+  .comments-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
     color: var(--text-secondary);
-    margin-bottom: 12px;
+    font-size: 13px;
+    background: none;
+    border: none;
+    padding: 8px 0;
+    width: 100%;
+  }
+  .comments-toggle:hover {
+    color: var(--accent-hover);
+  }
+  .comments-toggle .arrow {
+    transition: transform 0.2s;
+  }
+  .comments-toggle.open .arrow {
+    transform: rotate(90deg);
+  }
+  .comments-list {
+    display: none;
+  }
+  .comments-list.open {
+    display: block;
   }
   .comment-item {
     background: var(--bg-primary);
@@ -100,41 +121,43 @@ import Layout from '../layouts/Layout.astro';
     font-size: 11px;
     color: var(--text-muted);
   }
-  .comment-report {
-    font-size: 10px;
-    color: var(--text-muted);
-    background: var(--bg-tertiary);
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-left: 8px;
-  }
   .comment-content {
     font-size: 13px;
     color: var(--text-secondary);
     line-height: 1.5;
   }
-  .comment-form {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .comment-input {
-    flex: 1;
-    background: var(--bg-primary);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 10px;
-    color: var(--text-primary);
+  /* AI Summary sections */
+  .ai-summary-body {
     font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
   }
-  .comment-input:focus {
-    outline: none;
-    border-color: var(--accent);
+  .ai-section {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
   }
-  .empty-comments {
+  .ai-section-title {
     font-size: 12px;
-    color: var(--text-muted);
-    font-style: italic;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ai-section-content {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .ai-section-opportunity {
+    border-left-color: #22c55e;
+  }
+  .ai-section-opportunity .ai-section-title {
+    color: #22c55e;
   }
 </style>
 
@@ -142,11 +165,84 @@ import Layout from '../layouts/Layout.astro';
   const API = '/api';
   let currentSource = '';
   let allAnnotations = [];
+  let allReports = {};
+
+  // Parse AI summary from report_md
+  function parseRepoBlocks(reportMd) {
+    const blocks = {};
+    if (!reportMd) return blocks;
+
+    const repoRegex = /\*\*#(\d+)\s+([^\n]+)\*\*\s*\n([\s\S]*?)(?=\n\*\*#\d+\s+|$)/g;
+    let match;
+    while ((match = repoRegex.exec(reportMd)) !== null) {
+      const repoName = match[2].trim();
+      let content = match[3].trim();
+      
+      let sections = {};
+      
+      const nengMatch = content.match(/🚀\s+\*\*你能做什么：\*\*([\s\S]*?)(?=\n\s*💡|$)/);
+      if (nengMatch) {
+        sections.neng = nengMatch[1].replace(/\n/g, ' ').trim();
+      }
+      
+      const jiMatch = content.match(/💡\s+\*\*机会：\*\*([\s\S]*?)(?=\n\s*🚀|$)/);
+      if (jiMatch) {
+        sections.ji = jiMatch[1].replace(/\n/g, ' ').trim();
+      }
+      
+      const lines = content.split('\n').filter(l => l.trim());
+      let descLines = [];
+      for (let line of lines) {
+        if (line.includes('🚀') && line.includes('**你能做什么')) break;
+        if (line.includes('💡') && line.includes('**机会')) break;
+        if (!line.trim() || line.trim() === '---') continue;
+        let cleaned = line
+          .replace(/\*\*/g, '')
+          .replace(/⭐\s*([\d.]+[km]?)/g, '⭐ $1')
+          .replace(/🍴\s*([\d.]+[km]?)/g, '🍴 $1')
+          .replace(/👁\s*([\d.]+[km]?)/g, '👁 $1')
+          .replace(/🔗\s+(https?:\S+)/g, '')
+          .trim();
+        if (cleaned) descLines.push(cleaned);
+      }
+      if (descLines.length > 0) sections.desc = descLines.join(' · ');
+      
+      let html = '';
+      
+      if (sections.desc) {
+        html += `<div class="ai-section"><div class="ai-section-title">📖 简介</div><div class="ai-section-content">${sections.desc}</div></div>`;
+      }
+      if (sections.neng) {
+        html += `<div class="ai-section"><div class="ai-section-title">🚀 你能做什么</div><div class="ai-section-content">${sections.neng}</div></div>`;
+      }
+      if (sections.ji) {
+        html += `<div class="ai-section ai-section-opportunity"><div class="ai-section-title">💡 商业机会</div><div class="ai-section-content">${sections.ji}</div></div>`;
+      }
+      
+      blocks[repoName] = html;
+    }
+    return blocks;
+  }
 
   async function loadBookmarks(sourceId = '') {
     const url = sourceId ? `${API}/bookmarks?source_id=${sourceId}` : `${API}/bookmarks`;
     const bookmarks = await fetch(url).then(r => r.json());
     allAnnotations = await fetch(`${API}/annotations`).then(r => r.json());
+    
+    // Fetch all reports that have bookmarked repos
+    const reportIds = [...new Set(bookmarks.map(b => b.report_id))];
+    for (const id of reportIds) {
+      if (!allReports[id]) {
+        try {
+          const res = await fetch(`${API}/reports/${id}`);
+          if (res.ok) {
+            allReports[id] = await res.json();
+          }
+        } catch (e) {
+          console.error('Failed to fetch report', id, e);
+        }
+      }
+    }
     
     const el = document.getElementById('bookmarks');
 
@@ -157,6 +253,14 @@ import Layout from '../layouts/Layout.astro';
 
     el.innerHTML = bookmarks.map((b, i) => {
       const repoAnnotations = allAnnotations.filter(a => a.repo_name === b.repo_name);
+      const report = allReports[b.report_id];
+      let aiContent = '';
+      
+      if (report && report.report_md) {
+        const blocks = parseRepoBlocks(report.report_md);
+        aiContent = blocks[b.repo_name] || '';
+      }
+      
       return `
         <div class="repo-card">
           <div class="repo-card-header">
@@ -170,30 +274,37 @@ import Layout from '../layouts/Layout.astro';
               </div>
             </div>
           </div>
+          ${aiContent ? `<div class="ai-summary-body">${aiContent}</div>` : ''}
           <div class="repo-card-footer">
-            <span class="repo-card-meta">💬 ${repoAnnotations.length} 条评论</span>
+            <button class="comments-toggle" onclick="toggleComments(this, ${i})">
+              <span class="arrow">▶</span>
+              <span>💬 ${repoAnnotations.length} 条评论</span>
+            </button>
             <div style="display:flex;gap:8px;">
               <button class="btn btn-ghost btn-bookmark active" onclick="removeBookmark(${b.report_id}, '${b.repo_name.replace(/'/g, "\\'")}')" title="取消收藏">★</button>
               <button class="btn btn-ghost" onclick="goToReport(${b.report_id})" title="查看报告">🔗</button>
             </div>
           </div>
-          ${repoAnnotations.length > 0 ? `
-          <div class="comments-section">
-            <div class="comments-title">💬 评论</div>
-            ${repoAnnotations.map(a => `
+          <div class="comments-list" id="comments-${i}">
+            ${repoAnnotations.length > 0 ? repoAnnotations.map(a => `
               <div class="comment-item">
                 <div class="comment-header">
-                  <span class="comment-time">${new Date(a.created_at).toLocaleString('zh-CN')}<span class="comment-report">${a.report_id}</span></span>
+                  <span class="comment-time">${new Date(a.created_at).toLocaleString('zh-CN')}</span>
                   <button class="btn btn-ghost" style="padding:2px 6px;font-size:11px;" onclick="deleteAnnotation(${a.id})">🗑</button>
                 </div>
                 <div class="comment-content">${a.content}</div>
               </div>
-            `).join('')}
+            `).join('') : '<div class="empty-comments">暂无评论</div>'}
           </div>
-          ` : ''}
         </div>
       `;
     }).join('');
+  }
+
+  function toggleComments(btn, index) {
+    const list = document.getElementById(`comments-${index}`);
+    btn.classList.toggle('open');
+    list.classList.toggle('open');
   }
 
   function goToReport(reportId) {
