@@ -20,11 +20,6 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <style>
-  .repo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-    gap: 16px;
-  }
   .repo-card {
     background: var(--bg-secondary);
     border: 1px solid var(--border);
@@ -36,12 +31,26 @@ import Layout from '../layouts/Layout.astro';
   }
   .repo-card:hover {
     border-color: var(--accent);
+    transform: translateY(-2px);
   }
   .repo-card-header {
     display: flex;
     align-items: flex-start;
     gap: 12px;
     margin-bottom: 16px;
+  }
+  .repo-card-rank {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
   }
   .repo-card-title {
     flex: 1;
@@ -60,6 +69,10 @@ import Layout from '../layouts/Layout.astro';
   .repo-card-source {
     font-size: 11px;
     color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .repo-card-footer {
     display: flex;
@@ -87,14 +100,14 @@ import Layout from '../layouts/Layout.astro';
     font-size: 13px;
     background: none;
     border: none;
-    padding: 8px 0;
-    width: 100%;
+    padding: 0;
   }
   .comments-toggle:hover {
     color: var(--accent-hover);
   }
   .comments-toggle .arrow {
     transition: transform 0.2s;
+    display: inline-block;
   }
   .comments-toggle.open .arrow {
     transform: rotate(90deg);
@@ -109,7 +122,7 @@ import Layout from '../layouts/Layout.astro';
     background: var(--bg-primary);
     border-radius: 8px;
     padding: 12px;
-    margin-bottom: 8px;
+    margin-top: 8px;
   }
   .comment-header {
     display: flex;
@@ -131,9 +144,10 @@ import Layout from '../layouts/Layout.astro';
     font-size: 13px;
     line-height: 1.6;
     color: var(--text-secondary);
+    margin-bottom: 16px;
   }
   .ai-section {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     padding: 10px 12px;
     background: var(--bg-tertiary);
     border-radius: 8px;
@@ -158,6 +172,12 @@ import Layout from '../layouts/Layout.astro';
   }
   .ai-section-opportunity .ai-section-title {
     color: #22c55e;
+  }
+  .empty-comments {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 8px;
   }
 </style>
 
@@ -261,9 +281,19 @@ import Layout from '../layouts/Layout.astro';
         aiContent = blocks[b.repo_name] || '';
       }
       
+      // Get rank from repos array in report if available
+      let rankDisplay = '';
+      if (report && report.repos) {
+        const repoIndex = report.repos.findIndex(r => r.name === b.repo_name);
+        if (repoIndex !== -1) {
+          rankDisplay = `<div class="repo-card-rank">${report.repos[repoIndex].rank || (repoIndex + 1)}</div>`;
+        }
+      }
+      
       return `
         <div class="repo-card">
           <div class="repo-card-header">
+            ${rankDisplay}
             <div class="repo-card-title">
               <div class="repo-card-name">
                 <a href="/report/${b.report_id}">${b.repo_name}</a>
