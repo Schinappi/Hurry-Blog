@@ -746,7 +746,7 @@ import Layout from '../../layouts/Layout.astro';
     const bookmarkedReposList = [];
     for (const repo of repos) {
       if (bookmarkedRepos.has(repo.name)) {
-        const repoAnnotations = repoAnnotations[repo.name] || [];
+        const annotations = repoAnnotations[repo.name] || [];
         const lang = repo.lang || '';
         bookmarkedReposList.push({
           ...repo,

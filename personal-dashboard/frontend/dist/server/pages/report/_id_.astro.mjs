@@ -299,7 +299,7 @@ const $$id = createComponent(async ($$result, $$props, $$slots) => {
     const bookmarkedReposList = [];
     for (const repo of repos) {
       if (bookmarkedRepos.has(repo.name)) {
-        const repoAnnotations = repoAnnotations[repo.name] || [];
+        const annotations = repoAnnotations[repo.name] || [];
         const lang = repo.lang || '';
         bookmarkedReposList.push({
           ...repo,
@@ -861,7 +861,7 @@ const $$id = createComponent(async ($$result, $$props, $$slots) => {
     const bookmarkedReposList = [];
     for (const repo of repos) {
       if (bookmarkedRepos.has(repo.name)) {
-        const repoAnnotations = repoAnnotations[repo.name] || [];
+        const annotations = repoAnnotations[repo.name] || [];
         const lang = repo.lang || '';
         bookmarkedReposList.push({
           ...repo,
