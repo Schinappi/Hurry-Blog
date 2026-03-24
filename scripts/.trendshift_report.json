@@ -1,8 +1,17 @@
 {
-  "report": "📊 **Trendshift 今日热门 Repo（Top 10 · 按增长排序）** | 2026-03-24 08:30\n━━━━━━━━━━━━━━━\n数据来源：[trendshift.io](https://trendshift.io/) · 按当日 star 增量排名\n\n**#1 Crosstalk-Solutions/project-nomad**\n   ⭐ 13.4k | 🍴 1.3k | 👁 13362 watchers | TypeScript\n   🔗 https://github.com/Crosstalk-Solutions/project-nomad\n   💡 离线 AI 生存工作站 · 本地运行不联网\n\n🚀 **你能做什么：** 把树莓派或旧笔记本变成完全离线的 AI 终端，集成急救知识、水净化、地图导航、气象广播接收功能。\n\n💡 **机会：** (1) 面向户外爱好者/灾难储备市场开发商业版；(2) 应急管理部门的轻量化指挥终端；(3) 偏远地区科考/施工队的通讯保障。技术护城河在于本地 LLM 优化 + 离线工具链整合。\n\n**#2 github/spec-kit**\n   ⭐ 81.5k | 🍴 6.9k | 👁 81471 watchers | Python\n   🔗 https://github.com/github/spec-kit\n   💡 GitHub 官方 Spec 驱动开发工具包 · 先写规范再写代码\n\n🚀 **你能做什么：** 用结构化规范文档（Spec）来定义系统行为和接口，先统一认知再动手写代码，减少返工和理解偏差。\n\n💡 **机会：** (1) 团队引入 Spec-First 工作流，提升代码交付质量；(2) 规范本身成为项目文档和测试基准；(3) 这代表软件开发流程演进的信号——规范先行会是未来 AI 编程时代的主流范式。\n\n**#3 bytedance/deer-flow**\n   ⭐ 39.3k | 🍴 4.6k | 👁 39269 watchers | Python\n   🔗 https://github.com/bytedance/deer-flow\n   💡 字节开源多Agent研究·编码·创建一体化框架 · 复杂任务自动化\n\n🚀 **你能做什么：** 提交一个研究问题或任务，它自动拆解→沙箱执行→记忆沉淀→输出成果，适合需要多步骤探索的长任务（几分钟到几小时）。\n\n💡 **机会：** (1) 自动化竞品分析 + 生成完整市场报告；(2) 批量生成产品需求文档（从用户调研到PRD）；(3) 研究人员用它做文献综述 + 代码实验自动化。沙箱隔离意味着可以安全地跑不可信代码。\n\n**#4 Lum1104/Understand-Anything**\n   ⭐ 5.5k | 🍴 427 | 👁 5489 watchers | TypeScript\n   🔗 https://github.com/Lum1104/Understand-Anything\n   💡 代码库→交互式知识图谱 · 用自然语言探索任意代码\n\n🚀 **你能做什么：** 上传或指定任意代码仓库，它构建知识图谱，让你用\"这个模块怎么运作的\"这样的问题来探索代码，适合理解陌生项目。\n\n💡 **机会：** (1) 快速接手遗留项目（新员工 onboarding 时间缩短 80%）；(2) 安全审计时快速定位敏感代码路径；(3) Code Review 时快速理解他人代码逻辑。AI 代码理解是下一个爆点方向。\n\n**#5 MiniMax-AI/skills**\n   ⭐ 3.3k | 🍴 197 | 👁 3269 watchers | Python\n   🔗 https://github.com/MiniMax-AI/skills\n   💡 MiniMax AI 技能库集合 · 开箱即用的 Agent 工具集\n\n🚀 **你能做什么：** 使用 MiniMax 官方出品的各类 AI 技能，覆盖内容生成、数据处理、编码辅助等场景，开源版本让个人也能用上经过产品验证的 skill 模板。\n\n💡 **机会：** (1) 基于开源 skill 修改，搭建私有化 AI 工作流；(2) 学习 skill 设计思路，提升自己的 AI Agent 工程能力；(3) 关注 MiniMax 的 skill 迭代节奏，跟上国内 AI 应用的最优实践。\n\n**#6 FujiwaraChoki/MoneyPrinterV2**\n   ⭐ 22.9k | 🍴 2.4k | 👁 22872 watchers | Python\n   🔗 https://github.com/FujiwaraChoki/MoneyPrinterV2\n   💡 AI 流量赚钱自动化框架 · 内容生产→视频制作→社媒分发全流程\n\n🚀 **你能做什么：** 输入主题，AI 自动完成：热门内容调研 → 脚本撰写 → AI 虚拟人视频生成 → 多平台自动发布，打造\"无人值守\"的内容工厂。\n\n💡 **机会：** (1) 快速验证流量变现在跑的商业模式；(2) 多语言/多地域内容本地化（出海必备）；(3) 复用其 Pipeline 思路，做其他垂直领域的自动化生产（教育、医疗、法律）。核心是掌握 AI 视频 + 社媒 API 的串联能力。\n\n**#7 pascalorg/editor**\n   ⭐ 3.6k | 🍴 555 | 👁 3561 watchers | TypeScript\n   🔗 https://github.com/pascalorg/editor\n   💡 Web 端 3D 场景编辑器 · 可编程的 3D 内容生成工具\n\n🚀 **你能做什么：** 在浏览器里直接创建和编辑 3D 场景，支持脚本化编程控制，适合快速原型 3D 交互内容而不用装重型引擎。\n\n💡 **机会：** (1) AI 生成 3D 内容的快速预览和调参工具；(2) 教育/展示场景的轻量 3D 可视化；(3) 结合 AI 3D 生成模型，做生成→编辑→发布的完整工作流。3D 生成爆发的今年，编辑器类工具需求会大增。\n\n**#8 TauricResearch/TradingAgents**\n   ⭐ 39.3k | 🍴 7.3k | 👁 39280 watchers | Python\n   🔗 https://github.com/TauricResearch/TradingAgents\n   💡 多 Agent 量化交易框架 · 数据分析×策略研究×风控×执行\n\n🚀 **你能做什么：** 多 Agent 协作：数据分析 Agent（看市场）、策略 Agent（想策略）、风控 Agent（管风险）、执行 Agent（下单），可接 Binance/Alpaca 实盘或回测系统。\n\n💡 **机会：** (1) 个人用它做量化策略研究，降低手动数据分析成本；(2) 学习多 Agent 协作架构，应用到其他领域（客服、运维、风控）；(3) 实盘有风险，但回测框架是确定的——可以用模拟盘验证策略有效性后再入场。门槛：需要 API 密钥、Python 能力、交易策略知识。\n\n**#9 public-apis/public-apis**\n   ⭐ 415.2k | 🍴 45.0k | 👁 415185 watchers | Python\n   🔗 https://github.com/public-apis/public-apis\n   💡 免费 API 百科全书 · 发现互联网的乐高积木\n\n🚀 **你能做什么：** 收录数千个免费公共 API，涵盖 AI、支付、地图、气象、金融等类别，一个搜索找到你能用的所有外部能力。\n\n💡 **机会：** (1) 找新 API 就是找新能力——每周扫一遍新上榜 API，像看科技新闻一样找灵感；(2) 组合多个 API 是验证商业 idea 的最快方式（72 小时 MVP）；(3) 重点关注 AI 类和金融类 API，这两个方向新服务最多，创业机会也最密集。\n\n**#10 obra/superpowers**\n   ⭐ 107.8k | 🍴 8.6k | 👁 107758 watchers | Shell\n   🔗 https://github.com/obra/superpowers\n   💡 Agentic Skills 软件开发方法论 · 用预定义角色团队 AI 写代码\n\n🚀 **你能做什么：** 把开发过程拆成可组合的 Skills（Architect 定架构、Coder 写代码、Reviewer 审查、Tester 测试…），AI Agent 按工作流编排协作完成整个项目。\n\n💡 **机会：** (1) 研究其 Skill 设计理念，应用到自己的 AI 编程工作流；(2) 其\"多角色分工\"思路是未来软件开发团队的雏形——理解这个范式能抢占 AI 编程时代的方法论红利；(3) 100k+ star 说明整个行业对 AI 编程确定性方法论的强烈需求。\n\n───\n**语言分布：** Python(6) | TypeScript(3) | Shell(1)",
+  "report": "📊 **Trendshift 今日热门 Repo（Top 10 · 按增长排序）** | 2026-03-24 17:28\n━━━━━━━━━━━━━━━\n数据来源：[trendshift.io](https://trendshift.io/) · 按当日 star 增量排名\n\n**#1 bytedance/deer-flow**\n   ⭐ 41.2k | 🍴 4.8k | 👁 41158 watchers | Python\n   🔗 https://github.com/bytedance/deer-flow\n   💡 字节开源多Agent研究·编码·创建一体化框架 · 复杂任务自动化\n\n🚀 **你能做什么：** 提交一个研究问题或任务，它自动拆解→沙箱执行→记忆沉淀→输出成果，适合需要多步骤探索的长任务（几分钟到几小时）。\n\n💡 **机会：** (1) 自动化竞品分析 + 生成完整市场报告；(2) 批量生成产品需求文档（从用户调研到PRD）；(3) 研究人员用它做文献综述 + 代码实验自动化。沙箱隔离意味着可以安全地跑不可信代码。\n\n**#2 Crosstalk-Solutions/project-nomad**\n   ⭐ 14.0k | 🍴 1.3k | 👁 14049 watchers | TypeScript\n   🔗 https://github.com/Crosstalk-Solutions/project-nomad\n   💡 离线 AI 生存工作站 · 本地运行不联网\n\n🚀 **你能做什么：** 把树莓派或旧笔记本变成完全离线的 AI 终端，集成急救知识、水净化、地图导航、气象广播接收功能。\n\n💡 **机会：** (1) 面向户外爱好者/灾难储备市场开发商业版；(2) 应急管理部门的轻量化指挥终端；(3) 偏远地区科考/施工队的通讯保障。技术护城河在于本地 LLM 优化 + 离线工具链整合。\n\n**#3 FujiwaraChoki/MoneyPrinterV2**\n   ⭐ 24.0k | 🍴 2.5k | 👁 23986 watchers | Python\n   🔗 https://github.com/FujiwaraChoki/MoneyPrinterV2\n   💡 AI 流量赚钱自动化框架 · 内容生产→视频制作→社媒分发全流程\n\n🚀 **你能做什么：** 输入主题，AI 自动完成：热门内容调研 → 脚本撰写 → AI 虚拟人视频生成 → 多平台自动发布，打造\"无人值守\"的内容工厂。\n\n💡 **机会：** (1) 快速验证流量变现在跑的商业模式；(2) 多语言/多地域内容本地化（出海必备）；(3) 复用其 Pipeline 思路，做其他垂直领域的自动化生产（教育、医疗、法律）。核心是掌握 AI 视频 + 社媒 API 的串联能力。\n\n**#4 obra/superpowers**\n   ⭐ 109.2k | 🍴 8.8k | 👁 109213 watchers | Shell\n   🔗 https://github.com/obra/superpowers\n   💡 Agentic Skills 软件开发方法论 · 用预定义角色团队 AI 写代码\n\n🚀 **你能做什么：** 把开发过程拆成可组合的 Skills（Architect 定架构、Coder 写代码、Reviewer 审查、Tester 测试…），AI Agent 按工作流编排协作完成整个项目。\n\n💡 **机会：** (1) 研究其 Skill 设计理念，应用到自己的 AI 编程工作流；(2) 其\"多角色分工\"思路是未来软件开发团队的雏形——理解这个范式能抢占 AI 编程时代的方法论红利；(3) 100k+ star 说明整个行业对 AI 编程确定性方法论的强烈需求。\n\n**#5 harry0703/MoneyPrinterTurbo**\n   ⭐ 52.3k | 🍴 7.4k | 👁 52253 watchers | Python\n   🔗 https://github.com/harry0703/MoneyPrinterTurbo\n   💡 利用AI大模型，一键生成高清短视频 Generate short videos with one click using AI LLM.\n\n🚀 **你能做什么：** 自动化流程开发、视频内容创作、视频脚本生成。\n\n💡 **机会：** RPA 与工作流自动化、短视频/直播自动化、内容创作 SaaS。关注 star 增长趋势：⭐ 52.3k，反映项目活跃度与市场需求。\n\n**#6 TauricResearch/TradingAgents**\n   ⭐ 40.0k | 🍴 7.4k | 👁 39997 watchers | Python\n   🔗 https://github.com/TauricResearch/TradingAgents\n   💡 多 Agent 量化交易框架 · 数据分析×策略研究×风控×执行\n\n🚀 **你能做什么：** 多 Agent 协作：数据分析 Agent（看市场）、策略 Agent（想策略）、风控 Agent（管风险）、执行 Agent（下单），可接 Binance/Alpaca 实盘或回测系统。\n\n💡 **机会：** (1) 个人用它做量化策略研究，降低手动数据分析成本；(2) 学习多 Agent 协作架构，应用到其他领域（客服、运维、风控）；(3) 实盘有风险，但回测框架是确定的——可以用模拟盘验证策略有效性后再入场。门槛：需要 API 密钥、Python 能力、交易策略知识。\n\n**#7 ruvnet/ruflo**\n   ⭐ 24.3k | 🍴 2.7k | 👁 24348 watchers | TypeScript\n   🔗 https://github.com/ruvnet/ruflo\n   💡 🌊 The leading agent orchestration platform for Claude. Deploy intelligent multi-agent swarms, coordinate autonomous workflows, and build conversational AI systems. Features    enterprise-grade architecture, distributed swarm intelligence, RAG integration, and native Claude Code / Codex Integration\n\n🚀 **你能做什么：** 构建 AI Agent 工作流、AI 工作流编排、多任务自动化。\n\n💡 **机会：** 企业自动化流程、AI Agent 平台。关注 star 增长趋势：⭐ 24.3k，反映项目活跃度与市场需求。\n\n**#8 pascalorg/editor**\n   ⭐ 4.0k | 🍴 604 | 👁 3973 watchers | TypeScript\n   🔗 https://github.com/pascalorg/editor\n   💡 Web 端 3D 场景编辑器 · 可编程的 3D 内容生成工具\n\n🚀 **你能做什么：** 在浏览器里直接创建和编辑 3D 场景，支持脚本化编程控制，适合快速原型 3D 交互内容而不用装重型引擎。\n\n💡 **机会：** (1) AI 生成 3D 内容的快速预览和调参工具；(2) 教育/展示场景的轻量 3D 可视化；(3) 结合 AI 3D 生成模型，做生成→编辑→发布的完整工作流。3D 生成爆发的今年，编辑器类工具需求会大增。\n\n**#9 browser-use/browser-use**\n   ⭐ 84.0k | 🍴 9.8k | 👁 84045 watchers | Python\n   🔗 https://github.com/browser-use/browser-use\n   💡 🌐 Make websites accessible for AI agents. Automate tasks online with ease.\n\n🚀 **你能做什么：** 构建 AI Agent 工作流、自动化流程开发、网页自动化。\n\n💡 **机会：** 企业自动化流程、RPA 与工作流自动化、数据采集与 RPA。关注 star 增长趋势：⭐ 84.0k，反映项目活跃度与市场需求。\n\n**#10 tiajinsha/JKVideo**\n   ⭐ 3.0k | 🍴 1.7k | 👁 3015 watchers | TypeScript\n   🔗 https://github.com/tiajinsha/JKVideo\n   💡 高颜值的第三方 B 站 React Native 客户端，支持安卓、H5、iOS | Bilibili-like app with DASH playback, danmaku, WBI sign & live streaming\n\n🚀 **你能做什么：** 直播弹幕处理、视频播放优化。\n\n💡 **机会：** 垂直内容平台。关注 star 增长趋势：⭐ 3.0k，反映项目活跃度与市场需求。\n\n───\n**语言分布：** Python(5) | TypeScript(4) | Shell(1)",
   "repos": [
     {
       "rank": "1",
+      "name": "bytedance/deer-flow",
+      "stars": "39.4k",
+      "forks": "4.6k",
+      "lang": "Python",
+      "desc": "An open-source SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+      "gh_url": "https://github.com/bytedance/deer-flow"
+    },
+    {
+      "rank": "2",
       "name": "Crosstalk-Solutions/project-nomad",
       "stars": "8.1k",
       "forks": "776",
@@ -11,43 +20,7 @@
       "gh_url": "https://github.com/Crosstalk-Solutions/project-nomad"
     },
     {
-      "rank": "2",
-      "name": "github/spec-kit",
-      "stars": "79.4k",
-      "forks": "6.7k",
-      "lang": "Python",
-      "desc": "💫 Toolkit to help you get started with Spec-Driven Development",
-      "gh_url": "https://github.com/github/spec-kit"
-    },
-    {
       "rank": "3",
-      "name": "bytedance/deer-flow",
-      "stars": "32.6k",
-      "forks": "4k",
-      "lang": "Python",
-      "desc": "An open-source SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skills and subagents, it handles different levels of tasks that could take minutes to hours.",
-      "gh_url": "https://github.com/bytedance/deer-flow"
-    },
-    {
-      "rank": "4",
-      "name": "Lum1104/Understand-Anything",
-      "stars": "5.5k",
-      "forks": "423",
-      "lang": "TypeScript",
-      "desc": "Claude Code skills that turn any codebase into an interactive knowledge graph you can explore, search, and ask questions about (Multi-platform e.g., Codex are supported).",
-      "gh_url": "https://github.com/Lum1104/Understand-Anything"
-    },
-    {
-      "rank": "5",
-      "name": "MiniMax-AI/skills",
-      "stars": "521",
-      "forks": "22",
-      "lang": "Python",
-      "desc": "",
-      "gh_url": "https://github.com/MiniMax-AI/skills"
-    },
-    {
-      "rank": "6",
       "name": "FujiwaraChoki/MoneyPrinterV2",
       "stars": "22.2k",
       "forks": "2.3k",
@@ -56,7 +29,43 @@
       "gh_url": "https://github.com/FujiwaraChoki/MoneyPrinterV2"
     },
     {
+      "rank": "4",
+      "name": "obra/superpowers",
+      "stars": "108.4k",
+      "forks": "8.7k",
+      "lang": "Shell",
+      "desc": "An agentic skills framework & software development methodology that works.",
+      "gh_url": "https://github.com/obra/superpowers"
+    },
+    {
+      "rank": "5",
+      "name": "harry0703/MoneyPrinterTurbo",
+      "stars": "51.8k",
+      "forks": "7.3k",
+      "lang": "Python",
+      "desc": "利用AI大模型，一键生成高清短视频 Generate short videos with one click using AI LLM.",
+      "gh_url": "https://github.com/harry0703/MoneyPrinterTurbo"
+    },
+    {
+      "rank": "6",
+      "name": "TauricResearch/TradingAgents",
+      "stars": "39.4k",
+      "forks": "7.3k",
+      "lang": "Python",
+      "desc": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+      "gh_url": "https://github.com/TauricResearch/TradingAgents"
+    },
+    {
       "rank": "7",
+      "name": "ruvnet/ruflo",
+      "stars": "22.3k",
+      "forks": "2.4k",
+      "lang": "TypeScript",
+      "desc": "🌊 The leading agent orchestration platform for Claude. Deploy intelligent multi-agent swarms, coordinate autonomous workflows, and build conversational AI systems. Features    enterprise-grade architecture, distributed swarm intelligence, RAG integration, and native Claude Code / Codex Integration",
+      "gh_url": "https://github.com/ruvnet/ruflo"
+    },
+    {
+      "rank": "8",
       "name": "pascalorg/editor",
       "stars": "347",
       "forks": "69",
@@ -65,72 +74,29 @@
       "gh_url": "https://github.com/pascalorg/editor"
     },
     {
-      "rank": "8",
-      "name": "TauricResearch/TradingAgents",
-      "stars": "35.5k",
-      "forks": "6.8k",
-      "lang": "Python",
-      "desc": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
-      "gh_url": "https://github.com/TauricResearch/TradingAgents"
-    },
-    {
       "rank": "9",
-      "name": "public-apis/public-apis",
-      "stars": "414.6k",
-      "forks": "44.9k",
+      "name": "browser-use/browser-use",
+      "stars": "83.5k",
+      "forks": "9.7k",
       "lang": "Python",
-      "desc": "A collective list of free APIs",
-      "gh_url": "https://github.com/public-apis/public-apis"
+      "desc": "🌐 Make websites accessible for AI agents. Automate tasks online with ease.",
+      "gh_url": "https://github.com/browser-use/browser-use"
     },
     {
       "rank": "10",
-      "name": "obra/superpowers",
-      "stars": "103.5k",
-      "forks": "8.3k",
-      "lang": "Shell",
-      "desc": "An agentic skills framework & software development methodology that works.",
-      "gh_url": "https://github.com/obra/superpowers"
+      "name": "tiajinsha/JKVideo",
+      "stars": "842",
+      "forks": "509",
+      "lang": "TypeScript",
+      "desc": "高颜值的第三方 B 站 React Native 客户端，支持安卓、H5、iOS | Bilibili-like app with DASH playback, danmaku, WBI sign & live streaming",
+      "gh_url": "https://github.com/tiajinsha/JKVideo"
     }
   ],
   "gh_data": {
-    "Crosstalk-Solutions/project-nomad": {
-      "stars": 13362,
-      "forks": 1260,
-      "watchers": 13362,
-      "description": "Project N.O.M.A.D, is a self-contained, offline survival computer packed with critical tools, knowledge, and AI to keep you informed and empowered—anytime, anywhere.",
-      "lang": "TypeScript",
-      "license": "Apache-2.0",
-      "topics": [],
-      "open_issues": 60,
-      "created": "2025-06-24",
-      "pushed": "2026-03-23",
-      "subscribers": 76
-    },
-    "github/spec-kit": {
-      "stars": 81471,
-      "forks": 6946,
-      "watchers": 81471,
-      "description": "💫 Toolkit to help you get started with Spec-Driven Development",
-      "lang": "Python",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "copilot",
-        "development",
-        "engineering",
-        "prd",
-        "spec",
-        "spec-driven"
-      ],
-      "open_issues": 624,
-      "created": "2025-08-21",
-      "pushed": "2026-03-23",
-      "subscribers": 498
-    },
     "bytedance/deer-flow": {
-      "stars": 39269,
-      "forks": 4616,
-      "watchers": 39269,
+      "stars": 41158,
+      "forks": 4828,
+      "watchers": 41158,
       "description": "An open-source SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
       "lang": "Python",
       "license": "MIT",
@@ -141,51 +107,31 @@
         "agentic-workflow",
         "ai",
         "ai-agents",
-        "bytedance",
-        "deep-research"
+        "deep-research",
+        "harness"
       ],
-      "open_issues": 281,
+      "open_issues": 285,
       "created": "2025-05-07",
-      "pushed": "2026-03-23",
-      "subscribers": 189
+      "pushed": "2026-03-24",
+      "subscribers": 195
     },
-    "Lum1104/Understand-Anything": {
-      "stars": 5489,
-      "forks": 427,
-      "watchers": 5489,
-      "description": "Claude Code skills that turn any codebase into an interactive knowledge graph you can explore, search, and ask questions about (Multi-platform e.g., Codex are supported).",
+    "Crosstalk-Solutions/project-nomad": {
+      "stars": 14049,
+      "forks": 1321,
+      "watchers": 14049,
+      "description": "Project N.O.M.A.D, is a self-contained, offline survival computer packed with critical tools, knowledge, and AI to keep you informed and empowered—anytime, anywhere.",
       "lang": "TypeScript",
-      "license": "MIT",
-      "topics": [
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "codex-skills",
-        "knowledge-graph",
-        "understandcode"
-      ],
-      "open_issues": 13,
-      "created": "2026-03-15",
-      "pushed": "2026-03-23",
-      "subscribers": 27
-    },
-    "MiniMax-AI/skills": {
-      "stars": 3269,
-      "forks": 197,
-      "watchers": 3269,
-      "description": "",
-      "lang": "C#",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "topics": [],
-      "open_issues": 9,
-      "created": "2026-03-17",
-      "pushed": "2026-03-23",
-      "subscribers": 16
+      "open_issues": 49,
+      "created": "2025-06-24",
+      "pushed": "2026-03-24",
+      "subscribers": 77
     },
     "FujiwaraChoki/MoneyPrinterV2": {
-      "stars": 22872,
-      "forks": 2350,
-      "watchers": 22872,
+      "stars": 23986,
+      "forks": 2473,
+      "watchers": 23986,
       "description": "Automate the process of making money online.",
       "lang": "Python",
       "license": "AGPL-3.0",
@@ -199,28 +145,49 @@
         "twitter",
         "youtube"
       ],
-      "open_issues": 50,
+      "open_issues": 57,
       "created": "2024-02-12",
       "pushed": "2026-03-23",
-      "subscribers": 222
+      "subscribers": 231
     },
-    "pascalorg/editor": {
-      "stars": 3561,
-      "forks": 555,
-      "watchers": 3561,
-      "description": "",
-      "lang": "TypeScript",
+    "obra/superpowers": {
+      "stars": 109213,
+      "forks": 8768,
+      "watchers": 109213,
+      "description": "An agentic skills framework & software development methodology that works.",
+      "lang": "Shell",
       "license": "MIT",
       "topics": [],
-      "open_issues": 13,
-      "created": "2025-10-16",
-      "pushed": "2026-03-21",
-      "subscribers": 43
+      "open_issues": 168,
+      "created": "2025-10-09",
+      "pushed": "2026-03-24",
+      "subscribers": 476
+    },
+    "harry0703/MoneyPrinterTurbo": {
+      "stars": 52253,
+      "forks": 7401,
+      "watchers": 52253,
+      "description": "利用AI大模型，一键生成高清短视频 Generate short videos with one click using AI LLM.",
+      "lang": "Python",
+      "license": "MIT",
+      "topics": [
+        "ai",
+        "automation",
+        "chatgpt",
+        "moviepy",
+        "python",
+        "shortvideo",
+        "tiktok"
+      ],
+      "open_issues": 235,
+      "created": "2024-03-11",
+      "pushed": "2025-12-14",
+      "subscribers": 372
     },
     "TauricResearch/TradingAgents": {
-      "stars": 39280,
-      "forks": 7308,
-      "watchers": 39280,
+      "stars": 39997,
+      "forks": 7407,
+      "watchers": 39997,
       "description": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
       "lang": "Python",
       "license": "Apache-2.0",
@@ -231,46 +198,89 @@
         "multiagent",
         "trading"
       ],
-      "open_issues": 256,
+      "open_issues": 258,
       "created": "2024-12-28",
       "pushed": "2026-03-22",
-      "subscribers": 362
+      "subscribers": 363
     },
-    "public-apis/public-apis": {
-      "stars": 415185,
-      "forks": 44975,
-      "watchers": 415185,
-      "description": "A collective list of free APIs",
+    "ruvnet/ruflo": {
+      "stars": 24348,
+      "forks": 2652,
+      "watchers": 24348,
+      "description": "🌊 The leading agent orchestration platform for Claude. Deploy intelligent multi-agent swarms, coordinate autonomous workflows, and build conversational AI systems. Features    enterprise-grade architecture, distributed swarm intelligence, RAG integration, and native Claude Code / Codex Integration",
+      "lang": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "agentic-ai",
+        "agentic-engineering",
+        "agentic-framework",
+        "agentic-rag",
+        "agentic-workflow",
+        "agents",
+        "ai-assistant",
+        "ai-tools"
+      ],
+      "open_issues": 396,
+      "created": "2025-06-02",
+      "pushed": "2026-03-23",
+      "subscribers": 249
+    },
+    "pascalorg/editor": {
+      "stars": 3973,
+      "forks": 604,
+      "watchers": 3973,
+      "description": "",
+      "lang": "TypeScript",
+      "license": "MIT",
+      "topics": [],
+      "open_issues": 14,
+      "created": "2025-10-16",
+      "pushed": "2026-03-21",
+      "subscribers": 43
+    },
+    "browser-use/browser-use": {
+      "stars": 84045,
+      "forks": 9757,
+      "watchers": 84045,
+      "description": "🌐 Make websites accessible for AI agents. Automate tasks online with ease.",
       "lang": "Python",
       "license": "MIT",
       "topics": [
-        "api",
-        "apis",
-        "dataset",
-        "development",
-        "free",
-        "list",
-        "lists",
-        "open-source"
+        "ai-agents",
+        "ai-tools",
+        "browser-automation",
+        "browser-use",
+        "llm",
+        "playwright",
+        "python"
       ],
-      "open_issues": 1078,
-      "created": "2016-03-20",
-      "pushed": "2026-03-18",
-      "subscribers": 4585
-    },
-    "obra/superpowers": {
-      "stars": 107758,
-      "forks": 8642,
-      "watchers": 107758,
-      "description": "An agentic skills framework & software development methodology that works.",
-      "lang": "Shell",
-      "license": "MIT",
-      "topics": [],
-      "open_issues": 175,
-      "created": "2025-10-09",
+      "open_issues": 219,
+      "created": "2024-10-31",
       "pushed": "2026-03-24",
-      "subscribers": 476
+      "subscribers": 414
+    },
+    "tiajinsha/JKVideo": {
+      "stars": 3015,
+      "forks": 1748,
+      "watchers": 3015,
+      "description": "高颜值的第三方 B 站 React Native 客户端，支持安卓、H5、iOS | Bilibili-like app with DASH playback, danmaku, WBI sign & live streaming",
+      "lang": "TypeScript",
+      "license": "MIT",
+      "topics": [
+        "android",
+        "bilibili",
+        "bilibili-client",
+        "bilibili-live",
+        "danmaku",
+        "dash",
+        "expo",
+        "react-native"
+      ],
+      "open_issues": 14,
+      "created": "2026-03-06",
+      "pushed": "2026-03-23",
+      "subscribers": 4
     }
   },
-  "ts": "2026-03-24T00:30:16.373248+00:00"
+  "ts": "2026-03-24T09:28:43.328397+00:00"
 }

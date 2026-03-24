@@ -383,6 +383,13 @@ import Layout from '../layouts/Layout.astro';
     loadBookmarks(currentSource);
   });
 
+  // Expose functions to global scope for onclick handlers
+  window.removeBookmark = removeBookmark;
+  window.deleteAnnotation = deleteAnnotation;
+  window.toggleComments = toggleComments;
+  window.goToReport = goToReport;
+  window.loadBookmarks = loadBookmarks;
+
   loadSources();
   loadBookmarks();
 </script>

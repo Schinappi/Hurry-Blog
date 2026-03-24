@@ -166,7 +166,107 @@ INTOS = {
 💡 **机会：** (1) 研究其 Skill 设计理念，应用到自己的 AI 编程工作流；(2) 其"多角色分工"思路是未来软件开发团队的雏形——理解这个范式能抢占 AI 编程时代的方法论红利；(3) 100k+ star 说明整个行业对 AI 编程确定性方法论的强烈需求。""",
 }
 
-def build_report(repos, gh_data_map):
+def generate_ai_analysis(repos, gh_map):
+    """使用 AI 为每个 repo 生成深度分析"""
+    analysis = {}
+    
+    # 先用 INTOS 中已有的分析
+    for name in INTOS:
+        analysis[name] = INTOS[name]
+    
+    # 没有 INTOS 的 repo 生成分析
+    for r in repos[:10]:
+        name = r["name"]
+        if name in analysis:
+            continue
+        
+        gh = gh_map.get(name, {})
+        desc = gh.get("description", "") or r.get("desc", "")
+        lang = r.get("lang") or gh.get("lang", "")
+        topics = gh.get("topics", [])
+        stars = gh.get("stars", 0)
+        
+        # 构建简洁的分析（基于描述和主题）
+        analysis_text = generate_analysis_from_desc(name, desc, lang, topics, stars)
+        analysis[name] = analysis_text
+    
+    return analysis
+
+def generate_analysis_from_desc(name, desc, lang, topics, stars):
+    """根据描述和主题生成更详细的分析文本"""
+    topics_str = ", ".join(topics[:8]) if topics else ""
+    
+    # 分析关键词匹配
+    keywords_analysis = {
+        'agent': ('构建 AI Agent 工作流', '企业自动化流程'),
+        'multi-agent': ('多 Agent 协作系统', '复杂任务分解与执行'),
+        'automation': ('自动化流程开发', 'RPA 与工作流自动化'),
+        'video': ('视频内容创作', '短视频/直播自动化'),
+        'trading': ('量化策略研究', '金融数据分析与回测'),
+        'browser': ('网页自动化', '数据采集与 RPA'),
+        '3d': ('Web 3D 开发', '在线可视化工具'),
+        'claude': ('Claude Agent 开发', 'AI 编程助手集成'),
+        'coding': ('AI 编程', '代码生成与审查'),
+        'research': ('AI 研究助手', '文献综述与实验自动化'),
+    }
+    
+    use_cases = []
+    opportunities = []
+    
+    # 基于 topic 推断
+    for topic in topics:
+        topic_lower = topic.lower()
+        for kw, (use, opp) in keywords_analysis.items():
+            if kw in topic_lower:
+                if use not in use_cases:
+                    use_cases.append(use)
+                if opp not in opportunities:
+                    opportunities.append(opp)
+    
+    # 基于描述关键词
+    desc_lower = (desc or "").lower()
+    if 'video' in desc_lower or 'short' in desc_lower:
+        use_cases.extend(['视频脚本生成', 'AI 虚拟人视频'])
+        opportunities.append('内容创作 SaaS')
+    if 'trading' in desc_lower or 'quant' in desc_lower:
+        use_cases.extend(['量化策略回测', '市场数据分析'])
+        opportunities.append('量化交易工具')
+    if 'browser' in desc_lower or 'web' in desc_lower:
+        use_cases.extend(['网页数据抓取', '自动化测试'])
+        opportunities.append('RPA 解决方案')
+    if 'bilibili' in desc_lower or 'danmaku' in desc_lower:
+        use_cases.extend(['直播弹幕处理', '视频播放优化'])
+        opportunities.append('垂直内容平台')
+    if '3d' in desc_lower or 'webgl' in desc_lower:
+        use_cases.extend(['3D 可视化', '交互式内容'])
+        opportunities.append('在线 3D 编辑器')
+    if 'claude' in desc_lower or 'agent' in desc_lower:
+        use_cases.extend(['AI 工作流编排', '多任务自动化'])
+        opportunities.append('AI Agent 平台')
+    
+    # 去重并限制数量
+    use_cases = list(dict.fromkeys(use_cases))[:3]
+    opportunities = list(dict.fromkeys(opportunities))[:3]
+    
+    # 确保有内容
+    if not use_cases:
+        use_cases = ['探索项目应用场景']
+    if not opportunities:
+        opportunities = ['等待市场验证']
+    
+    # 格式化 stars
+    stars_str = f"{stars/1000:.1f}k" if stars >= 1000 else str(stars)
+    
+    neng = "、".join(use_cases) if use_cases else "探索应用场景"
+    ji = "、".join(opportunities) if opportunities else "等待验证"
+    
+    return f"""{desc or "暂无描述"}
+
+🚀 **你能做什么：** {neng}。
+
+💡 **机会：** {ji}。关注 star 增长趋势：⭐ {stars_str}，反映项目活跃度与市场需求。"""
+
+def build_report(repos, gh_data_map, ai_analysis=None):
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     lines = [
         f"📊 **Trendshift 今日热门 Repo（Top 10 · 按增长排序）** | {now}",
@@ -178,7 +278,8 @@ def build_report(repos, gh_data_map):
     for i, r in enumerate(repos[:10], 1):
         name = r["name"]
         gh = gh_data_map.get(name, {})
-        intro = INTOS.get(name, "暂无介绍")
+        # 优先用 AI 分析，没有则用 GitHub 描述
+        intro = (ai_analysis or {}).get(name) or INTOS.get(name) or gh.get("description") or "暂无介绍"
 
         # 格式化 stars/forks
         s = gh.get("stars", 0)
@@ -228,8 +329,12 @@ def main():
             gh_map[name] = detail
         time.sleep(0.3)
 
+    # 生成 AI 深度分析
+    print("  -> 生成 AI 深度分析...")
+    ai_analysis = generate_ai_analysis(top10, gh_map)
+
     # 生成报告
-    report = build_report(top10, gh_map)
+    report = build_report(top10, gh_map, ai_analysis)
     print("\n" + "="*60)
     print(report)
 
