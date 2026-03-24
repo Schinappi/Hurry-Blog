@@ -19,12 +19,24 @@ const { title } = Astro.props;
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <!-- Mobile menu toggle -->
+    <button class="menu-toggle" id="menu-toggle" aria-label="打开菜单">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Overlay backdrop -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
     <div class="app">
-      <aside class="sidebar">
-        <div class="sidebar-header">
+      <!-- Drawer sidebar -->
+      <aside class="drawer" id="drawer">
+        <div class="drawer-header">
           <h1 class="logo">📋 DataHub</h1>
+          <button class="drawer-close" id="drawer-close" aria-label="关闭菜单">✕</button>
         </div>
-        <nav class="sidebar-nav">
+        <nav class="drawer-nav">
           <a href="/" class="nav-item" data-page="home">
             <span class="nav-icon">🏠</span>
             <span>概览</span>
@@ -42,10 +54,11 @@ const { title } = Astro.props;
             <span>标注</span>
           </a>
         </nav>
-        <div class="sidebar-footer">
+        <div class="drawer-footer">
           <div class="stats-mini" id="stats-mini"></div>
         </div>
       </aside>
+
       <main class="main-content">
         <slot />
       </main>
@@ -95,18 +108,87 @@ const { title } = Astro.props;
     overflow: hidden;
   }
 
-  .sidebar {
-    width: 220px;
+  /* Menu toggle button - hamburger */
+  .menu-toggle {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .menu-toggle:hover {
+    background: var(--bg-tertiary);
+  }
+
+  /* Overlay backdrop */
+  .drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 998;
+  }
+
+  .drawer-overlay.active {
+    display: block;
+  }
+
+  /* Drawer sidebar */
+  .drawer {
+    width: 260px;
     background: var(--bg-secondary);
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
+    position: relative;
+    z-index: 999;
   }
 
-  .sidebar-header {
+  .drawer-header {
     padding: 20px;
     border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-close {
+    display: none;
+    width: 32px;
+    height: 32px;
+    background: var(--bg-tertiary);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .drawer-close:hover {
+    background: var(--border);
+    color: var(--text-primary);
   }
 
   .logo {
@@ -115,9 +197,9 @@ const { title } = Astro.props;
     color: var(--text-primary);
   }
 
-  .sidebar-nav {
+  .drawer-nav {
     flex: 1;
-    padding: 12px;
+    padding: 16px 12px;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -127,8 +209,8 @@ const { title } = Astro.props;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
-    border-radius: 8px;
+    padding: 12px 14px;
+    border-radius: 10px;
     color: var(--text-secondary);
     font-size: 14px;
     font-weight: 500;
@@ -146,10 +228,10 @@ const { title } = Astro.props;
   }
 
   .nav-icon {
-    font-size: 16px;
+    font-size: 18px;
   }
 
-  .sidebar-footer {
+  .drawer-footer {
     padding: 16px;
     border-top: 1px solid var(--border);
   }
@@ -684,16 +766,66 @@ const { title } = Astro.props;
   }
 
   @media (max-width: 768px) {
-    .sidebar {
-      display: none;
+    .menu-toggle {
+      display: flex;
     }
+
+    .drawer {
+      position: fixed;
+      left: -280px;
+      top: 0;
+      height: 100vh;
+      transition: left 0.3s ease;
+      z-index: 999;
+    }
+
+    .drawer.open {
+      left: 0;
+    }
+
+    .drawer-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .main-content {
       padding: 16px;
+      padding-top: 76px;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    body.drawer-open .drawer-overlay {
+      display: block;
     }
   }
 </style>
 
 <script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const drawerClose = document.getElementById('drawer-close');
+  const drawer = document.getElementById('drawer');
+  const overlay = document.getElementById('drawer-overlay');
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    document.body.classList.add('drawer-open');
+    overlay.classList.add('active');
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    document.body.classList.remove('drawer-open');
+    overlay.classList.remove('active');
+  }
+
+  menuToggle?.addEventListener('click', openDrawer);
+  drawerClose?.addEventListener('click', closeDrawer);
+  overlay?.addEventListener('click', closeDrawer);
+
   // Highlight active nav item
   const path = window.location.pathname;
   document.querySelectorAll('.nav-item').forEach(item => {
@@ -701,6 +833,12 @@ const { title } = Astro.props;
     if ((page === 'home' && path === '/') || path.startsWith('/' + page)) {
       item.classList.add('active');
     }
+    // Close drawer on nav item click (mobile)
+    item.addEventListener('click', () => {
+      if (window.innerWidth <= 768) {
+        closeDrawer();
+      }
+    });
   });
 
   // Load stats mini

@@ -1,6 +1,6 @@
 import { e as createComponent, k as renderComponent, l as renderScript, r as renderTemplate, m as maybeRenderHead } from '../chunks/astro/server_z5fA6ZdE.mjs';
 import 'piccolore';
-import { $ as $$Layout } from '../chunks/Layout_DG6dZhQ3.mjs';
+import { $ as $$Layout } from '../chunks/Layout_CYrc1IxY.mjs';
 export { renderers } from '../renderers.mjs';
 
 const $$Sources = createComponent(async ($$result, $$props, $$slots) => {
