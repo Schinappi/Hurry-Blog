@@ -270,6 +270,122 @@ import Layout from '../../layouts/Layout.astro';
     max-height: none;
     overflow: visible;
   }
+  /* Global styles for dynamically created elements */
+  :global(.repo-card) {
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: all 0.2s !important;
+  }
+  :global(.repo-card:hover) {
+    border-color: var(--accent) !important;
+    transform: translateY(-2px) !important;
+  }
+  :global(.repo-card-header) {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  :global(.repo-card-rank) {
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--accent) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    flex-shrink: 0 !important;
+  }
+  :global(.repo-card-title) {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  :global(.repo-card-name) {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    word-break: break-all !important;
+    margin-bottom: 4px !important;
+  }
+  :global(.repo-card-name a) {
+    color: var(--accent-hover) !important;
+  }
+  :global(.repo-card-meta) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    font-size: 12px !important;
+    color: var(--text-secondary) !important;
+  }
+  :global(.repo-card-desc) {
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.6 !important;
+    margin-bottom: 16px !important;
+    flex: 1 !important;
+  }
+  :global(.repo-card-footer) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--border) !important;
+  }
+  :global(.repo-card-stats) {
+    display: flex !important;
+    gap: 12px !important;
+    font-size: 12px !important;
+    color: var(--text-secondary) !important;
+  }
+  :global(.repo-card-actions) {
+    display: flex !important;
+    gap: 8px !important;
+  }
+  :global(.repo-card-comments) {
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--border) !important;
+  }
+  :global(.comment-item) {
+    background: var(--bg-primary) !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    margin-bottom: 8px !important;
+  }
+  :global(.comment-header) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-bottom: 6px !important;
+  }
+  :global(.comment-time) {
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+  }
+  :global(.comment-content) {
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.5 !important;
+  }
+  :global(.show-comments-btn) {
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 4px 0 !important;
+  }
+  :global(.show-comments-btn:hover) {
+    color: var(--accent-hover) !important;
+  }
   :global(.tab-content) {
     display: none;
   }
