@@ -19,165 +19,178 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </Layout>
 
-<style>
+<style is:global>
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
   .repo-card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.2s;
+    background: var(--bg-secondary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: all 0.2s !important;
   }
   .repo-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
+    border-color: var(--accent) !important;
+    transform: translateY(-2px) !important;
   }
   .repo-card-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 16px !important;
   }
   .repo-card-rank {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--accent);
-    color: white;
-    border-radius: 50%;
-    font-size: 14px;
-    font-weight: 700;
-    flex-shrink: 0;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--accent) !important;
+    color: white !important;
+    border-radius: 50% !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    flex-shrink: 0 !important;
   }
   .repo-card-title {
-    flex: 1;
-    min-width: 0;
+    flex: 1 !important;
+    min-width: 0 !important;
   }
   .repo-card-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-primary);
-    word-break: break-all;
-    margin-bottom: 4px;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    word-break: break-all !important;
+    margin-bottom: 4px !important;
   }
   .repo-card-name a {
-    color: var(--accent-hover);
+    color: var(--accent-hover) !important;
   }
   .repo-card-source {
-    font-size: 11px;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
   }
   .repo-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    margin-top: auto;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--border) !important;
+    margin-top: auto !important;
   }
   .repo-card-meta {
-    font-size: 12px;
-    color: var(--text-secondary);
+    font-size: 12px !important;
+    color: var(--text-secondary) !important;
   }
   .comments-section {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
+    margin-top: 16px !important;
+    padding-top: 16px !important;
+    border-top: 1px solid var(--border) !important;
   }
   .comments-toggle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    color: var(--text-secondary);
-    font-size: 13px;
-    background: none;
-    border: none;
-    padding: 0;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    color: var(--text-secondary) !important;
+    font-size: 13px !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
   }
   .comments-toggle:hover {
-    color: var(--accent-hover);
+    color: var(--accent-hover) !important;
   }
   .comments-toggle .arrow {
-    transition: transform 0.2s;
-    display: inline-block;
+    transition: transform 0.2s !important;
+    display: inline-block !important;
   }
   .comments-toggle.open .arrow {
-    transform: rotate(90deg);
+    transform: rotate(90deg) !important;
   }
   .comments-list {
-    display: none;
+    display: none !important;
   }
   .comments-list.open {
-    display: block;
+    display: block !important;
   }
   .comment-item {
-    background: var(--bg-primary);
-    border-radius: 8px;
-    padding: 12px;
-    margin-top: 8px;
+    background: var(--bg-primary) !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    margin-top: 8px !important;
   }
   .comment-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-bottom: 6px !important;
   }
   .comment-time {
-    font-size: 11px;
-    color: var(--text-muted);
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
   }
   .comment-content {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.5;
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.5 !important;
   }
-  /* AI Summary sections */
   .ai-summary-body {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin-bottom: 16px;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    color: var(--text-secondary) !important;
+    margin-bottom: 16px !important;
   }
   .ai-section {
-    margin-bottom: 10px;
-    padding: 10px 12px;
-    background: var(--bg-tertiary);
-    border-radius: 8px;
-    border-left: 3px solid var(--accent);
+    margin-bottom: 10px !important;
+    padding: 10px 12px !important;
+    background: var(--bg-tertiary) !important;
+    border-radius: 8px !important;
+    border-left: 3px solid var(--accent) !important;
   }
   .ai-section-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
   }
   .ai-section-content {
-    font-size: 12px;
-    color: var(--text-secondary);
-    line-height: 1.5;
+    font-size: 12px !important;
+    color: var(--text-secondary) !important;
+    line-height: 1.5 !important;
   }
   .ai-section-opportunity {
-    border-left-color: #22c55e;
+    border-left-color: #22c55e !important;
   }
   .ai-section-opportunity .ai-section-title {
-    color: #22c55e;
+    color: #22c55e !important;
   }
   .empty-comments {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-style: italic;
-    margin-top: 8px;
+    font-size: 12px !important;
+    color: var(--text-muted) !important;
+    font-style: italic !important;
+    margin-top: 8px !important;
+  }
+</style>
+
+<style>
+  .page-header {
+    margin-bottom: 24px;
+  }
+  .filter-bar {
+    margin-bottom: 20px;
   }
 </style>
 
