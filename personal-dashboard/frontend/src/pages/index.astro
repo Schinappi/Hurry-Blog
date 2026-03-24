@@ -9,65 +9,26 @@ import Layout from '../layouts/Layout.astro';
   </div>
 
   <div class="card" id="latest-report-card">
-    <div class="loading"><div class="spinner"></div>加载报告...</div>
+    <div class="loading"><div class="spinner"></div>加载中...</div>
   </div>
 </Layout>
 
 <style>
   .report-entry {
-    background: var(--bg-secondary);
+    background: var(--bg-tertiary);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    transition: all 0.2s;
+    border-radius: 10px;
+    padding: 20px;
     cursor: pointer;
+    transition: all 0.15s;
   }
   .report-entry:hover {
     border-color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-  }
-  .report-entry-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
   }
   .report-entry-title {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--text-primary);
-  }
-  .report-entry-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    color: var(--text-secondary);
-  }
-  .report-entry-desc {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-  .report-entry-footer {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .report-entry-stats {
-    display: flex;
-    gap: 16px;
-    font-size: 13px;
-    color: var(--text-secondary);
-  }
-  .report-entry-action {
-    font-size: 14px;
-    color: var(--accent-hover);
-    font-weight: 500;
   }
 </style>
 
@@ -85,27 +46,10 @@ import Layout from '../layouts/Layout.astro';
 
     const report = reports[0];
     const repoCount = report.repos ? report.repos.length : 0;
-    const firstRepo = report.repos && report.repos[0] ? report.repos[0].name : '';
     
     el.innerHTML = `
       <div class="report-entry" onclick="location.href='/report/${report.id}'">
-        <div class="report-entry-header">
-          <div class="report-entry-title">📄 ${report.source_id} - ${report.date}</div>
-        </div>
-        <div class="report-entry-meta">
-          <span>📅 ${new Date(report.created_at).toLocaleDateString('zh-CN')}</span>
-          <span>📊 ${repoCount} 个 repos</span>
-        </div>
-        <div class="report-entry-desc">
-          查看 AI 总结的每日 GitHub 热门 Repo 排行榜报告
-          ${firstRepo ? `<br/>热门项目: ${firstRepo}${repoCount > 1 ? ` 等` : ''}` : ''}
-        </div>
-        <div class="report-entry-footer">
-          <div class="report-entry-stats">
-            <span>⭐ 查看详情 →</span>
-          </div>
-          <div class="report-entry-action">进入报告 →</div>
-        </div>
+        <div class="report-entry-title">📄 ${report.date} · ${report.source_id} · ${repoCount} repos →</div>
       </div>
     `;
   }
