@@ -120,6 +120,25 @@ app.get('/api/reports/:id', (req, res) => {
   res.json({ ...rest, repos });
 });
 
+app.get('/api/repos', (req, res) => {
+  // 获取所有已存在的 repo 名称（用于去重）
+  const reports = db.prepare('SELECT repos_json FROM reports').all();
+  const repoNames = new Set();
+  for (const r of reports) {
+    if (r.repos_json) {
+      try {
+        const repos = JSON.parse(r.repos_json);
+        if (Array.isArray(repos)) {
+          for (const repo of repos) {
+            if (repo.name) repoNames.add(repo.name);
+          }
+        }
+      } catch {}
+    }
+  }
+  res.json({ repos: Array.from(repoNames) });
+});
+
 app.post('/api/reports', (req, res) => {
   const { source_id, date, report_md, repos_json } = req.body;
   if (!source_id || !date) {

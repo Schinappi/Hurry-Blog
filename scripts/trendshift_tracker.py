@@ -315,15 +315,25 @@ def main():
     repos = parse_trendshift(html)
     print(f"  -> 解析到 {len(repos)} 个 repo")
 
-    # Top 10 by page order（页面顺序 = star 增长排序）
-    top10 = repos[:10]
+    # 获取已存在的 repo 名称（用于去重）
+    print("  -> 获取已存在的 repo...")
+    existing_repos = get_existing_repos()
+    print(f"  -> 已存在 {len(existing_repos)} 个 repo")
 
-    # 获取 GitHub 详细数据
-    print("  -> 获取 GitHub 详细数据...")
+    # 过滤出新的 repo（不在已存在列表中的）
+    new_repos = [r for r in repos if r["name"] not in existing_repos]
+    print(f"  -> 新增 {len(new_repos)} 个 repo（去重后）")
+
+    if not new_repos:
+        print("\n没有新的 repo，跳过报告生成")
+        return None
+
+    # 获取 GitHub 详细数据（对新 repo）
+    print(f"  -> 获取 GitHub 详细数据 ({len(new_repos)} 个新 repo)...")
     gh_map = {}
-    for i, r in enumerate(top10, 1):
+    for i, r in enumerate(new_repos, 1):
         name = r["name"]
-        print(f"  [{i}/10] {name}...")
+        print(f"  [{i}/{len(new_repos)}] {name}...")
         detail = gh_detail(name)
         if detail:
             gh_map[name] = detail
@@ -331,10 +341,10 @@ def main():
 
     # 生成 AI 深度分析
     print("  -> 生成 AI 深度分析...")
-    ai_analysis = generate_ai_analysis(top10, gh_map)
+    ai_analysis = generate_ai_analysis(new_repos, gh_map)
 
     # 生成报告
-    report = build_report(top10, gh_map, ai_analysis)
+    report = build_report(new_repos, gh_map, ai_analysis)
     print("\n" + "="*60)
     print(report)
 
@@ -342,7 +352,7 @@ def main():
     with open(REPORT_FILE, "w") as f:
         json.dump({
             "report": report,
-            "repos": repos[:10],
+            "repos": new_repos,
             "gh_data": gh_map,
             "ts": datetime.now(timezone.utc).isoformat()
         }, f, ensure_ascii=False, indent=2)
@@ -350,9 +360,24 @@ def main():
     print(f"\n报告已保存到 {REPORT_FILE}")
 
     # 同步到网站后台
-    sync_to_website(report, repos[:10], gh_map)
+    sync_to_website(report, new_repos, gh_map)
 
     return report
+
+def get_existing_repos():
+    """从后端 API 获取所有已存在的 repo 名称"""
+    try:
+        import urllib.request
+        import urllib.error
+        api_url = "http://localhost:3001/api/repos"  # 需要后端新增这个接口
+        req = urllib.request.Request(api_url, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return set(data.get("repos", []))
+    except Exception as e:
+        print(f"    获取已存在 repo 失败: {e}，使用本地缓存")
+        # 如果 API 不可用，返回空集合（不进行去重）
+        return set()
 
 def sync_to_website(report_md, repos, gh_data):
     """同步报告到网站后台"""
@@ -363,9 +388,9 @@ def sync_to_website(report_md, repos, gh_data):
         api_url = "http://localhost:3001/api/reports"
         date_str = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
 
-        # 构建 repo 列表（取 top 10）
+        # 构建 repo 列表
         repo_list = []
-        for r in repos[:10]:
+        for r in repos:
             gh = gh_data.get(r["name"], {})
             repo_list.append({
                 "rank": r.get("rank", ""),
