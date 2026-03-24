@@ -422,18 +422,70 @@ import Layout from '../../layouts/Layout.astro';
     }
     reposHtml += '</div></div>';
 
-    // Report content tab - AI summary
+    // Report content tab - AI summary (same card layout as repos tab)
     reposHtml += `
       <div id="report-tab" class="tab-content">
-        <div class="card">
+        <div class="card" style="margin-bottom:20px;">
           <div class="card-header">
             <h2 class="card-title">📋 AI 总结</h2>
             <button class="btn btn-ghost" onclick="openAnnotation(null)">+ 添加笔记</button>
           </div>
-          <div class="report-content">${renderMarkdown(currentReport.report_md || '')}</div>
         </div>
-      </div>
+        <div class="repo-grid">
     `;
+
+    for (let i = 0; i < repos.length; i++) {
+      const r = repos[i];
+      const isBookmarked = bookmarkedRepos.has(r.name);
+      const annotations = repoAnnotations[r.name] || [];
+      const lang = r.lang || (currentReport.gh_data && currentReport.gh_data[r.name]?.lang) || '';
+
+      reposHtml += `
+        <div class="repo-card" id="ai-repo-${i}">
+          <div class="repo-card-header">
+            <div class="repo-card-rank">${r.rank || i + 1}</div>
+            <div class="repo-card-title">
+              <div class="repo-card-name">
+                <a href="${r.gh_url || '#'}" target="_blank">${r.name}</a>
+              </div>
+              <div class="repo-card-meta">
+                ${lang ? `<span class="tag">${lang}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="repo-card-desc">${(r.desc || '').substring(0, 200)}${(r.desc || '').length > 200 ? '...' : ''}</div>
+          <div class="repo-card-footer">
+            <div class="repo-card-stats">
+              <span>⭐ ${r.stars || 0}</span>
+              <span>🍴 ${r.forks || 0}</span>
+            </div>
+            <div class="repo-card-actions">
+              <button class="btn btn-ghost btn-bookmark ${isBookmarked ? 'active' : ''}" onclick="toggleAiBookmark('${r.name.replace(/'/g, "\\'")}', ${i})" title="收藏">
+                ${isBookmarked ? '★' : '☆'}
+              </button>
+              <button class="btn btn-ghost" onclick="openAnnotation('${r.name.replace(/'/g, "\\'")}')" title="添加评论">📝</button>
+            </div>
+          </div>
+          ${annotations.length > 0 ? `
+          <div class="repo-card-comments">
+            <button class="show-comments-btn" onclick="toggleAiComments(${i})">💬 ${annotations.length} 条评论</button>
+            <div class="comments-list" id="ai-comments-${i}" style="display:none;">
+              ${annotations.map(a => `
+                <div class="comment-item">
+                  <div class="comment-header">
+                    <span class="comment-time">${new Date(a.created_at).toLocaleString('zh-CN')}</span>
+                    <button class="btn btn-ghost" style="padding:2px 6px;font-size:11px;" onclick="deleteAiAnnotation(${a.id}, ${i})">🗑</button>
+                  </div>
+                  <div class="comment-content">${a.content}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ` : ''}
+        </div>
+      `;
+    }
+    reposHtml += '</div></div>';
 
     // All annotations tab
     const globalAnnotations = allAnnotations.filter(a => !a.repo_name);
@@ -524,6 +576,45 @@ import Layout from '../../layouts/Layout.astro';
       btn.classList.add('active');
       btn.textContent = '★';
     }
+  }
+
+  // AI summary tab functions
+  function toggleAiComments(index) {
+    const el = document.getElementById(`ai-comments-${index}`);
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+
+  async function toggleAiBookmark(repoName, index) {
+    const btn = document.querySelector(`#ai-repo-${index} .btn-bookmark`);
+    const isBookmarked = bookmarkedRepos.has(repoName);
+    const currentId = parseInt(window.location.pathname.split('/report/')[1]);
+
+    if (isBookmarked) {
+      await fetch(`${API}/bookmarks`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ report_id: currentId, repo_name: repoName })
+      });
+      bookmarkedRepos.delete(repoName);
+      btn.classList.remove('active');
+      btn.textContent = '☆';
+    } else {
+      await fetch(`${API}/bookmarks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ report_id: currentId, repo_name: repoName })
+      });
+      bookmarkedRepos.add(repoName);
+      btn.classList.add('active');
+      btn.textContent = '★';
+    }
+  }
+
+  async function deleteAiAnnotation(id, index) {
+    if (!confirm('确定删除这条评论？')) return;
+    await fetch(`${API}/annotations/${id}`, { method: 'DELETE' });
+    const currentId = parseInt(window.location.pathname.split('/report/')[1]);
+    loadReport(currentId);
   }
 
   function openAnnotation(repoName) {
