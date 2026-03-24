@@ -8,27 +8,58 @@ import Layout from '../layouts/Layout.astro';
     <p class="page-desc">你的个人数据指挥中心</p>
   </div>
 
-  <div class="card" id="latest-report-card">
-    <div class="loading"><div class="spinner"></div>加载中...</div>
+  <div class="dashboard-grid">
+    <div class="card report-card" id="latest-report-card">
+      <div class="loading"><div class="spinner"></div>加载中...</div>
+    </div>
   </div>
 </Layout>
 
 <style>
-  .report-entry {
-    background: var(--bg-tertiary);
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 20px;
+  }
+  .report-card {
+    background: var(--bg-secondary);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
+    border-radius: 16px;
+    padding: 32px;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.2s;
+    min-height: 160px;
   }
-  .report-entry:hover {
+  .report-card:hover {
     border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
   }
-  .report-entry-title {
-    font-size: 16px;
-    font-weight: 600;
+  .report-card-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  .report-card-title {
+    font-size: 22px;
+    font-weight: 700;
     color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  .report-card-meta {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+  .report-card-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .report-card-arrow {
+    font-size: 14px;
+    color: var(--accent-hover);
+    margin-top: 16px;
+    font-weight: 500;
   }
 </style>
 
@@ -48,8 +79,12 @@ import Layout from '../layouts/Layout.astro';
     const repoCount = report.repos ? report.repos.length : 0;
     
     el.innerHTML = `
-      <div class="report-entry" onclick="location.href='/report/${report.id}'">
-        <div class="report-entry-title">📄 ${report.date} · ${report.source_id} · ${repoCount} repos →</div>
+      <div class="report-card" onclick="location.href='/report/${report.id}'">
+        <div class="report-card-icon">📊</div>
+        <div class="report-card-title">GitHub 趋势榜</div>
+        <div class="report-card-meta">📅 ${report.date} · ${repoCount} 个热门项目</div>
+        <div class="report-card-desc">每日更新 GitHub 热门项目排行榜，AI 智能分析每个项目的用途与商业机会</div>
+        <div class="report-card-arrow">查看详情 →</div>
       </div>
     `;
   }

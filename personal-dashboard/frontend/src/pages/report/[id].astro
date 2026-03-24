@@ -27,6 +27,7 @@ import Layout from '../../layouts/Layout.astro';
   <div class="tabs">
     <button class="tab active" data-tab="repos">📊 Repos</button>
     <button class="tab" data-tab="report">📋 AI 总结</button>
+    <button class="tab" data-tab="bookmarks">🔖 收藏</button>
     <button class="tab" data-tab="annotations">📝 全部标注</button>
   </div>
 
@@ -476,6 +477,8 @@ import Layout from '../../layouts/Layout.astro';
         document.getElementById('repos-tab')?.classList.add('active');
       } else if (tabId === 'report') {
         document.getElementById('report-tab')?.classList.add('active');
+      } else if (tabId === 'bookmarks') {
+        document.getElementById('bookmarks-tab')?.classList.add('active');
       } else if (tabId === 'annotations') {
         document.getElementById('annotations-tab')?.classList.add('active');
       }
@@ -736,6 +739,76 @@ import Layout from '../../layouts/Layout.astro';
             <div class="empty-state-title">暂无标注</div>
           </div>
         ` : ''}
+      </div>
+    `;
+
+    // Bookmarks tab - show bookmarked repos from this report
+    const bookmarkedReposList = [];
+    for (const repo of repos) {
+      if (bookmarkedRepos.has(repo.name)) {
+        const repoAnnotations = repoAnnotations[repo.name] || [];
+        const lang = repo.lang || '';
+        bookmarkedReposList.push({
+          ...repo,
+          lang,
+          annotations: repoAnnotations
+        });
+      }
+    }
+    reposHtml += `
+      <div id="bookmarks-tab" class="tab-content">
+        ${bookmarkedReposList.length > 0 ? `
+          <div class="repo-grid">
+            ${bookmarkedReposList.map((r, i) => `
+              <div class="repo-card">
+                <div class="repo-card-header">
+                  <div class="repo-card-rank">${r.rank || i + 1}</div>
+                  <div class="repo-card-title">
+                    <div class="repo-card-name">
+                      <a href="${r.gh_url || '#'}" target="_blank">${r.name}</a>
+                    </div>
+                    <div class="repo-card-meta">
+                      ${r.lang ? '<span class="tag">' + r.lang + '</span>' : ''}
+                      <span>⭐ ${r.stars || 0}</span>
+                      <span>🍴 ${r.forks || 0}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="repo-card-footer">
+                  <div class="repo-card-stats">
+                    <span>💬 ${r.annotations.length} 条评论</span>
+                  </div>
+                  <div class="repo-card-actions">
+                    <button class="btn btn-ghost btn-bookmark active" onclick="toggleBookmark('${r.name.replace(/'/g, "\\'")}', ${i})" title="取消收藏">★</button>
+                    <button class="btn btn-ghost" onclick="openAnnotation('${r.name.replace(/'/g, "\\'")}')" title="添加评论">📝</button>
+                  </div>
+                </div>
+                ${r.annotations.length > 0 ? `
+                <div class="repo-card-comments">
+                  <button class="show-comments-btn" onclick="toggleComments(${i})">💬 ${r.annotations.length} 条评论</button>
+                  <div class="comments-list" id="comments-${i}" style="display:none;">
+                    ${r.annotations.map(a => `
+                      <div class="comment-item">
+                        <div class="comment-header">
+                          <span class="comment-time">${new Date(a.created_at).toLocaleString('zh-CN')}</span>
+                          <button class="btn btn-ghost" style="padding:2px 6px;font-size:11px;" onclick="deleteAnnotation(${a.id})">🗑</button>
+                        </div>
+                        <div class="comment-content">${a.content}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="empty-state">
+            <div class="empty-state-icon">🔖</div>
+            <div class="empty-state-title">暂无收藏</div>
+            <p class="page-desc">在 Repos 或 AI 总结页面点击 ☆ 收藏项目</p>
+          </div>
+        `}
       </div>
     `;
 
