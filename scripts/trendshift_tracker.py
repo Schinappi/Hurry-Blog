@@ -193,7 +193,7 @@ def generate_ai_analysis(repos, gh_map):
     return analysis
 
 def generate_analysis_from_desc(name, desc, lang, topics, stars):
-    """根据描述和主题生成更详细的分析文本"""
+    """根据描述和主题生成详细的分析文本"""
     topics_str = ", ".join(topics[:8]) if topics else ""
     
     # 分析关键词匹配
@@ -208,10 +208,29 @@ def generate_analysis_from_desc(name, desc, lang, topics, stars):
         'claude': ('Claude Agent 开发', 'AI 编程助手集成'),
         'coding': ('AI 编程', '代码生成与审查'),
         'research': ('AI 研究助手', '文献综述与实验自动化'),
+        'skills': ('AI 技能扩展', 'Agent 能力增强'),
+        'tools': ('开发工具', '效率工具'),
+        'api': ('API 开发', '接口服务'),
+        'cli': ('命令行工具', '终端效率工具'),
+        'web': ('Web 开发', '前端/后端服务'),
+        'app': ('应用开发', '移动端/桌面应用'),
+        'game': ('游戏开发', '游戏引擎/逻辑'),
+        'data': ('数据处理', '数据分析与可视化'),
+        'ml': ('机器学习', '模型训练与部署'),
+        'ai': ('AI 应用', '人工智能工具'),
     }
     
     use_cases = []
     opportunities = []
+    
+    # 基于 repo 名称分析
+    name_lower = name.lower()
+    for kw, (use, opp) in keywords_analysis.items():
+        if kw in name_lower:
+            if use not in use_cases:
+                use_cases.append(use)
+            if opp not in opportunities:
+                opportunities.append(opp)
     
     # 基于 topic 推断
     for topic in topics:
@@ -248,9 +267,16 @@ def generate_analysis_from_desc(name, desc, lang, topics, stars):
     use_cases = list(dict.fromkeys(use_cases))[:3]
     opportunities = list(dict.fromkeys(opportunities))[:3]
     
-    # 确保有内容
+    # 如果还是没有找到，基于名称生成通用描述
     if not use_cases:
-        use_cases = ['探索项目应用场景']
+        # 从 repo 名称提取关键词
+        name_parts = name.lower().replace('/', ' ').replace('-', ' ').replace('_', ' ').split()
+        for part in name_parts:
+            if len(part) > 2:
+                use_cases.append(f'{part} 相关项目')
+        if not use_cases:
+            use_cases = ['探索项目应用场景']
+    
     if not opportunities:
         opportunities = ['等待市场验证']
     
@@ -260,7 +286,9 @@ def generate_analysis_from_desc(name, desc, lang, topics, stars):
     neng = "、".join(use_cases) if use_cases else "探索应用场景"
     ji = "、".join(opportunities) if opportunities else "等待验证"
     
-    return f"""{desc or "暂无描述"}
+    desc_text = f"基于 GitHub 趋势分析：{desc}" if desc else "GitHub 热门项目"
+    
+    return f"""{desc_text}
 
 🚀 **你能做什么：** {neng}。
 
