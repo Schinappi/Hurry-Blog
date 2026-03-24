@@ -245,6 +245,31 @@ import Layout from '../../layouts/Layout.astro';
   .show-comments-btn:hover {
     color: var(--accent-hover);
   }
+  .ai-summary-content {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    flex: 1;
+    overflow: hidden;
+  }
+  .ai-summary-content strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .ai-summary-content a {
+    color: var(--accent-hover);
+  }
+  .ai-summary-content h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 12px 0 6px;
+  }
+  .ai-summary-card .repo-card-desc {
+    max-height: none;
+    overflow: visible;
+  }
   :global(.tab-content) {
     display: none;
   }
@@ -422,7 +447,7 @@ import Layout from '../../layouts/Layout.astro';
     }
     reposHtml += '</div></div>';
 
-    // Report content tab - AI summary (same card layout as repos tab)
+    // Report content tab - AI summary (parsed from report_md, each repo as a card)
     reposHtml += `
       <div id="report-tab" class="tab-content">
         <div class="card" style="margin-bottom:20px;">
@@ -434,14 +459,19 @@ import Layout from '../../layouts/Layout.astro';
         <div class="repo-grid">
     `;
 
+    // Parse report_md to extract each repo's AI summary
+    const reportMd = currentReport.report_md || '';
+    const repoBlocks = parseRepoBlocks(reportMd);
+
     for (let i = 0; i < repos.length; i++) {
       const r = repos[i];
       const isBookmarked = bookmarkedRepos.has(r.name);
       const annotations = repoAnnotations[r.name] || [];
       const lang = r.lang || (currentReport.gh_data && currentReport.gh_data[r.name]?.lang) || '';
+      const aiSummary = repoBlocks[r.name] || '';
 
       reposHtml += `
-        <div class="repo-card" id="ai-repo-${i}">
+        <div class="repo-card ai-summary-card" id="ai-repo-${i}">
           <div class="repo-card-header">
             <div class="repo-card-rank">${r.rank || i + 1}</div>
             <div class="repo-card-title">
@@ -450,14 +480,15 @@ import Layout from '../../layouts/Layout.astro';
               </div>
               <div class="repo-card-meta">
                 ${lang ? `<span class="tag">${lang}</span>` : ''}
+                <span>⭐ ${r.stars || 0}</span>
+                <span>🍴 ${r.forks || 0}</span>
               </div>
             </div>
           </div>
-          <div class="repo-card-desc">${(r.desc || '').substring(0, 200)}${(r.desc || '').length > 200 ? '...' : ''}</div>
+          ${aiSummary ? `<div class="ai-summary-content">${aiSummary}</div>` : ''}
           <div class="repo-card-footer">
             <div class="repo-card-stats">
-              <span>⭐ ${r.stars || 0}</span>
-              <span>🍴 ${r.forks || 0}</span>
+              <span>💬 ${annotations.length} 条评论</span>
             </div>
             <div class="repo-card-actions">
               <button class="btn btn-ghost btn-bookmark ${isBookmarked ? 'active' : ''}" onclick="toggleAiBookmark('${r.name.replace(/'/g, "\\'")}', ${i})" title="收藏">
@@ -545,6 +576,49 @@ import Layout from '../../layouts/Layout.astro';
       .replace(/^---$/gm, '<hr/>')
       .replace(/\n\n/g, '</p><p>')
       .replace(/\n/g, '<br/>');
+  }
+
+  // Parse report_md to extract each repo's AI summary block
+  function parseRepoBlocks(reportMd) {
+    const blocks = {};
+    if (!reportMd) return blocks;
+
+    // Match pattern: **#N repo-name** followed by content until next **#N or end
+    const regex = /\*\*#(\d+)\s+([^\n]+)\*\*([\s\S]*?)(?=\*\*#\d+\s+|$)/g;
+    let match;
+    while ((match = regex.exec(reportMd)) !== null) {
+      const repoName = match[2].trim();
+      let content = match[3].trim();
+      // Clean up and format content
+      content = content
+        .replace(/🚀\s*\*\*你能做什么：\*\*/g, '<strong>🚀 你能做什么：</strong>')
+        .replace(/💡\s*\*\*机会：\*\*/g, '<br/><strong>💡 机会：</strong>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/([\u4e00-\u9fa5])\s+\*\*/g, '$1 ')
+        .replace(/\*\*\s+([\u4e00-\u9fa5])/g, ' $1')
+        .replace(/([\u4e00-\u9fa5])\s+\*/g, '$1 ')
+        .replace(/\*\s+([\u4e00-\u9fa5])/g, ' $1')
+        .replace(/([\u4e00-\u9fa5])\s+\d+\)/g, '$1')
+        .replace(/([\u4e00-\u9fa5])\s+\./g, '$1。')
+        .replace(/([\u4e00-\u9fa5])\s+，/g, '$1，')
+        .replace(/([\u4e00-\u9fa5])\s+!/g, '$1！')
+        .replace(/([\u4e00-\u9fa5])\s+\?/g, '$1？')
+        .replace(/⭐\s*([\d.]+[km]?)/g, '⭐ $1')
+        .replace(/🍴\s*([\d.]+[km]?)/g, '🍴 $1')
+        .replace(/👁\s*([\d.]+[km]?)/g, '👁 $1')
+        .replace(/🔗\s*(https?:\S+)/g, '<a href="$1" target="_blank">🔗 链接</a>')
+        .replace(/·\s+/g, '·')
+        .replace(/\s+/g, ' ')
+        .replace(/([\u4e00-\u9fa5])([A-Za-z])/g, '$1 $2')
+        .replace(/([A-Za-z])([\u4e00-\u9fa5])/g, '$1 $2')
+        .replace(/\s+\)/g, ')')
+        .replace(/\s+\./g, '。')
+        .replace(/。\s+/g, '。')
+        // Limit length
+        .substring(0, 600);
+      blocks[repoName] = content;
+    }
+    return blocks;
   }
 
   function toggleComments(index) {
