@@ -9,21 +9,19 @@ const ALL = async ({ request, params }) => {
   try {
     const headers = {};
     for (const [key, value] of request.headers.entries()) {
-      if (key.toLowerCase() !== "host") {
+      if (key.toLowerCase() !== "host" && key.toLowerCase() !== "content-length") {
         headers[key] = value;
       }
     }
     let body = null;
     const contentType = request.headers.get("content-type");
     if (contentType?.includes("application/json")) {
-      body = await request.arrayBuffer();
+      const arrayBuffer = await request.arrayBuffer();
+      body = new TextDecoder().decode(arrayBuffer);
     }
     const response = await fetch(backendUrl, {
       method: request.method,
-      headers: {
-        "Content-Type": "application/json",
-        ...headers
-      },
+      headers,
       body
     });
     return new Response(response.body, {

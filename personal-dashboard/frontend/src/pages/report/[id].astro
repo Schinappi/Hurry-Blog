@@ -852,5 +852,17 @@ import Layout from '../../layouts/Layout.astro';
     await loadAllReports();
     await loadReport(reportId);
   })();
+
+  // Expose functions to global scope for onclick handlers in dynamically generated HTML
+  window.toggleBookmark = toggleBookmark;
+  window.toggleAiBookmark = toggleAiBookmark;
+  window.toggleComments = toggleComments;
+  window.toggleAiComments = toggleAiComments;
+  window.deleteAnnotation = deleteAnnotation;
+  window.deleteAiAnnotation = deleteAiAnnotation;
+  window.openAnnotation = openAnnotation;
+  window.closeAnnotationModal = closeAnnotationModal;
+  window.saveAnnotation = saveAnnotation;
+  window.navigateReport = navigateReport;
 </script>
 
