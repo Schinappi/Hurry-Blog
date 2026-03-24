@@ -8,35 +8,6 @@ import Layout from '../layouts/Layout.astro';
     <p class="page-desc">你的个人数据指挥中心</p>
   </div>
 
-  <div class="grid-stats" id="stats">
-    <div class="stat-card">
-      <div class="stat-card-value" id="stat-sources">-</div>
-      <div class="stat-card-label">数据源</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-value" id="stat-reports">-</div>
-      <div class="stat-card-label">报告总数</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-value" id="stat-bookmarks">-</div>
-      <div class="stat-card-label">我的收藏</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-card-value" id="stat-annotations">-</div>
-      <div class="stat-card-label">我的标注</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-header">
-      <h2 class="card-title">📂 数据源</h2>
-      <a href="/sources" class="badge badge-primary">查看全部</a>
-    </div>
-    <div class="source-grid" id="sources">
-      <div class="loading"><div class="spinner"></div>加载中...</div>
-    </div>
-  </div>
-
   <div class="card" id="latest-report-card">
     <div class="loading"><div class="spinner"></div>加载报告...</div>
   </div>
@@ -103,32 +74,6 @@ import Layout from '../layouts/Layout.astro';
 <script>
   const API = '/api';
 
-  async function loadStats() {
-    const data = await fetch(`${API}/stats`).then(r => r.json());
-    document.getElementById('stat-sources').textContent = data.sources;
-    document.getElementById('stat-reports').textContent = data.reports;
-    document.getElementById('stat-bookmarks').textContent = data.bookmarks;
-    document.getElementById('stat-annotations').textContent = data.annotations;
-  }
-
-  async function loadSources() {
-    const sources = await fetch(`${API}/sources`).then(r => r.json());
-    const el = document.getElementById('sources');
-    if (sources.length === 0) {
-      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📂</div><div class="empty-state-title">暂无数据源</div></div>';
-      return;
-    }
-    el.innerHTML = sources.map(s => `
-      <a href="/?source=${s.id}" class="source-card">
-        <div class="source-icon">${s.icon || '📊'}</div>
-        <div class="source-info">
-          <h3>${s.name}</h3>
-          <p>${s.description || ''}</p>
-        </div>
-      </a>
-    `).join('');
-  }
-
   async function loadLatestReportEntry() {
     const reports = await fetch(`${API}/reports?limit=1`).then(r => r.json());
     const el = document.getElementById('latest-report-card');
@@ -165,7 +110,5 @@ import Layout from '../layouts/Layout.astro';
     `;
   }
 
-  loadStats();
-  loadSources();
   loadLatestReportEntry();
 </script>
