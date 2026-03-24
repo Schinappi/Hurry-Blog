@@ -37,18 +37,155 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-header">
-      <h2 class="card-title">📄 最新报告</h2>
-    </div>
-    <div class="report-list" id="latest-reports">
-      <div class="loading"><div class="spinner"></div>加载中...</div>
-    </div>
+  <div id="latest-report-section">
+    <div class="loading"><div class="spinner"></div>加载报告...</div>
   </div>
 </Layout>
 
+<style>
+  .report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .report-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .repo-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s;
+  }
+  .repo-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .repo-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .repo-card-rank {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .repo-card-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .repo-card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-all;
+    margin-bottom: 4px;
+  }
+  .repo-card-name a {
+    color: var(--accent-hover);
+  }
+  .repo-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .repo-card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .repo-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .repo-card-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .repo-card-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .repo-card-comments {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .comment-item {
+    background: var(--bg-primary);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .comment-time {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .comment-content {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .show-comments-btn {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .show-comments-btn:hover {
+    color: var(--accent-hover);
+  }
+</style>
+
 <script>
   const API = '/api';
+  let currentReportId = null;
+  let bookmarkedRepos = new Set();
+  let repoAnnotations = {};
 
   async function loadStats() {
     const data = await fetch(`${API}/stats`).then(r => r.json());
@@ -76,25 +213,177 @@ import Layout from '../layouts/Layout.astro';
     `).join('');
   }
 
-  async function loadLatestReports() {
-    const reports = await fetch(`${API}/reports?limit=5`).then(r => r.json());
-    const el = document.getElementById('latest-reports');
+  async function loadLatestReport() {
+    const reports = await fetch(`${API}/reports?limit=1`).then(r => r.json());
+    const el = document.getElementById('latest-report-section');
+    
     if (reports.length === 0) {
-      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📄</div><div class="empty-state-title">暂无报告</div></div>';
+      el.innerHTML = '<div class="card"><div class="empty-state"><div class="empty-state-icon">📄</div><div class="empty-state-title">暂无报告</div></div></div>';
       return;
     }
-    el.innerHTML = reports.map(r => `
-      <a href="/report/${r.id}" class="report-list-item">
-        <div class="report-list-item-left">
-          <span class="badge">${r.source_id}</span>
-          <span class="report-date">${r.date}</span>
+
+    const report = reports[0];
+    currentReportId = report.id;
+    const repos = report.repos || [];
+    bookmarkedRepos = new Set();
+    repoAnnotations = {};
+
+    // Check bookmarked repos
+    for (const repo of repos) {
+      const check = await fetch(`${API}/bookmarks/check?report_id=${report.id}&repo_name=${encodeURIComponent(repo.name)}`).then(r => r.json());
+      if (check.bookmarked) bookmarkedRepos.add(repo.name);
+    }
+
+    // Load annotations
+    const allAnnotations = await fetch(`${API}/annotations?report_id=${report.id}`).then(r => r.json());
+    for (const ann of allAnnotations) {
+      if (ann.repo_name) {
+        if (!repoAnnotations[ann.repo_name]) repoAnnotations[ann.repo_name] = [];
+        repoAnnotations[ann.repo_name].push(ann);
+      }
+    }
+
+    // Build report section
+    let html = `
+      <div class="card">
+        <div class="report-header">
+          <div>
+            <h2 class="card-title">📄 ${report.source_id} - ${report.date}</h2>
+            <div class="report-meta">
+              <span>📅 ${new Date(report.created_at).toLocaleString('zh-CN')}</span>
+              <a href="/report/${report.id}" class="badge badge-primary">查看详情 →</a>
+            </div>
+          </div>
         </div>
-        <span class="badge">${r.repos ? r.repos.length : 0} repos</span>
-      </a>
-    `).join('');
+        <div class="report-content">${renderMarkdown(report.report_md || '')}</div>
+      </div>
+    `;
+
+    // Repo cards
+    html += '<div class="repo-grid">';
+    for (let i = 0; i < repos.length; i++) {
+      const r = repos[i];
+      const isBookmarked = bookmarkedRepos.has(r.name);
+      const annotations = repoAnnotations[r.name] || [];
+      const lang = r.lang || '';
+      
+      html += `
+        <div class="repo-card" id="repo-${i}">
+          <div class="repo-card-header">
+            <div class="repo-card-rank">${r.rank || i + 1}</div>
+            <div class="repo-card-title">
+              <div class="repo-card-name">
+                <a href="${r.gh_url || '#'}" target="_blank">${r.name}</a>
+              </div>
+              <div class="repo-card-meta">
+                ${lang ? `<span class="tag">${lang}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="repo-card-desc">${(r.desc || '').substring(0, 200)}${(r.desc || '').length > 200 ? '...' : ''}</div>
+          <div class="repo-card-footer">
+            <div class="repo-card-stats">
+              <span>⭐ ${r.stars || 0}</span>
+              <span>🍴 ${r.forks || 0}</span>
+            </div>
+            <div class="repo-card-actions">
+              <button class="btn btn-ghost btn-bookmark ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark('${r.name.replace(/'/g, "\\'")}', ${i})" title="收藏">
+                ${isBookmarked ? '★' : '☆'}
+              </button>
+              <button class="btn btn-ghost" onclick="openAnnotation('${r.name.replace(/'/g, "\\'")}')" title="评论">📝</button>
+            </div>
+          </div>
+          ${annotations.length > 0 ? `
+          <div class="repo-card-comments">
+            <button class="show-comments-btn" onclick="toggleComments(${i})">💬 ${annotations.length} 条评论</button>
+            <div class="comments-list" id="comments-${i}" style="display:none;">
+              ${annotations.map(a => `
+                <div class="comment-item">
+                  <div class="comment-header">
+                    <span class="comment-time">${new Date(a.created_at).toLocaleString('zh-CN')}</span>
+                    <button class="btn btn-ghost" style="padding:2px 6px;font-size:11px;" onclick="deleteAnnotation(${a.id}, ${i})">🗑</button>
+                  </div>
+                  <div class="comment-content">${a.content}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ` : ''}
+        </div>
+      `;
+    }
+    html += '</div>';
+
+    el.innerHTML = html;
+  }
+
+  function renderMarkdown(md) {
+    if (!md) return '';
+    return md
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank">$1</a>')
+      .replace(/^#{1,6}\s+(.+)$/gm, '<h3>$1</h3>')
+      .replace(/^---$/gm, '<hr/>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br/>');
+  }
+
+  function toggleComments(index) {
+    const el = document.getElementById(`comments-${index}`);
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+
+  async function toggleBookmark(repoName, index) {
+    const btn = document.querySelector(`#repo-${index} .btn-bookmark`);
+    const isBookmarked = bookmarkedRepos.has(repoName);
+
+    if (isBookmarked) {
+      await fetch(`${API}/bookmarks`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ report_id: parseInt(currentReportId), repo_name: repoName })
+      });
+      bookmarkedRepos.delete(repoName);
+      btn.classList.remove('active');
+      btn.textContent = '☆';
+    } else {
+      await fetch(`${API}/bookmarks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ report_id: parseInt(currentReportId), repo_name: repoName })
+      });
+      bookmarkedRepos.add(repoName);
+      btn.classList.add('active');
+      btn.textContent = '★';
+    }
+    loadStats();
+  }
+
+  function openAnnotation(repoName) {
+    const content = prompt(`为 "${repoName}" 添加评论：`);
+    if (content && content.trim()) {
+      saveAnnotation(repoName, content.trim());
+    }
+  }
+
+  async function saveAnnotation(repoName, content) {
+    await fetch(`${API}/annotations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ report_id: parseInt(currentReportId), repo_name: repoName, content })
+    });
+    loadLatestReport();
+    loadStats();
+  }
+
+  async function deleteAnnotation(id) {
+    if (!confirm('确定删除这条评论？')) return;
+    await fetch(`${API}/annotations/${id}`, { method: 'DELETE' });
+    loadLatestReport();
+    loadStats();
   }
 
   loadStats();
   loadSources();
-  loadLatestReports();
+  loadLatestReport();
 </script>
