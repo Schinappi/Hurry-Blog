@@ -1,6 +1,6 @@
 import { renderers } from './renderers.mjs';
 import { c as createExports, s as serverEntrypointModule } from './chunks/_@astrojs-ssr-adapter_Cuu20JzZ.mjs';
-import { manifest } from './manifest_CwZ79aMB.mjs';
+import { manifest } from './manifest_C8LT4CJ1.mjs';
 
 const serverIslandMap = new Map();;
 
