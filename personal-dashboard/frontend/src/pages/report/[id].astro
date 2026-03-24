@@ -270,6 +270,67 @@ import Layout from '../../layouts/Layout.astro';
     max-height: none;
     overflow: visible;
   }
+  /* AI Summary Card Layout */
+  .ai-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .ai-card-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .ai-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  .ai-card-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .ai-summary-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+  .ai-summary-body .ai-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
+  }
+  .ai-summary-body .ai-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ai-summary-body .ai-section-content {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .ai-summary-body .ai-section-opportunity {
+    border-left-color: #22c55e;
+  }
+  .ai-summary-body .ai-section-opportunity .ai-section-title {
+    color: #22c55e;
+  }
+  .ai-card-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
   /* Global styles for dynamically created elements */
   :global(.repo-card) {
     background: var(--bg-secondary) !important;
@@ -588,30 +649,27 @@ import Layout from '../../layouts/Layout.astro';
 
       reposHtml += `
         <div class="repo-card ai-summary-card" id="ai-repo-${i}">
-          <div class="repo-card-header">
+          <div class="ai-card-header">
             <div class="repo-card-rank">${r.rank || i + 1}</div>
-            <div class="repo-card-title">
+            <div class="ai-card-title">
               <div class="repo-card-name">
                 <a href="${r.gh_url || '#'}" target="_blank">${r.name}</a>
               </div>
-              <div class="repo-card-meta">
+              <div class="ai-card-meta">
                 ${lang ? `<span class="tag">${lang}</span>` : ''}
                 <span>⭐ ${r.stars || 0}</span>
                 <span>🍴 ${r.forks || 0}</span>
               </div>
             </div>
-          </div>
-          ${aiSummary ? `<div class="ai-summary-content">${aiSummary}</div>` : ''}
-          <div class="repo-card-footer">
-            <div class="repo-card-stats">
-              <span>💬 ${annotations.length} 条评论</span>
-            </div>
-            <div class="repo-card-actions">
+            <div class="ai-card-actions">
               <button class="btn btn-ghost btn-bookmark ${isBookmarked ? 'active' : ''}" onclick="toggleAiBookmark('${r.name.replace(/'/g, "\\'")}', ${i})" title="收藏">
                 ${isBookmarked ? '★' : '☆'}
               </button>
-              <button class="btn btn-ghost" onclick="openAnnotation('${r.name.replace(/'/g, "\\'")}')" title="添加评论">📝</button>
             </div>
+          </div>
+          ${aiSummary ? `<div class="ai-summary-body">${aiSummary}</div>` : ''}
+          <div class="ai-card-footer">
+            <button class="btn btn-ghost" onclick="openAnnotation('${r.name.replace(/'/g, "\\'")}')" title="添加评论">📝 添加评论</button>
           </div>
           ${annotations.length > 0 ? `
           <div class="repo-card-comments">
@@ -699,40 +757,63 @@ import Layout from '../../layouts/Layout.astro';
     const blocks = {};
     if (!reportMd) return blocks;
 
-    // Match pattern: **#N repo-name** followed by content until next **#N or end
-    const regex = /\*\*#(\d+)\s+([^\n]+)\*\*([\s\S]*?)(?=\*\*#\d+\s+|$)/g;
+    // Split by repo entries
+    const repoRegex = /\*\*#(\d+)\s+([^\n]+)\*\*\s*\n([\s\S]*?)(?=\n\*\*#\d+\s+|$)/g;
     let match;
-    while ((match = regex.exec(reportMd)) !== null) {
+    while ((match = repoRegex.exec(reportMd)) !== null) {
       const repoName = match[2].trim();
       let content = match[3].trim();
-      // Clean up and format content
-      content = content
-        .replace(/🚀\s*\*\*你能做什么：\*\*/g, '<strong>🚀 你能做什么：</strong>')
-        .replace(/💡\s*\*\*机会：\*\*/g, '<br/><strong>💡 机会：</strong>')
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-        .replace(/([\u4e00-\u9fa5])\s+\*\*/g, '$1 ')
-        .replace(/\*\*\s+([\u4e00-\u9fa5])/g, ' $1')
-        .replace(/([\u4e00-\u9fa5])\s+\*/g, '$1 ')
-        .replace(/\*\s+([\u4e00-\u9fa5])/g, ' $1')
-        .replace(/([\u4e00-\u9fa5])\s+\d+\)/g, '$1')
-        .replace(/([\u4e00-\u9fa5])\s+\./g, '$1。')
-        .replace(/([\u4e00-\u9fa5])\s+，/g, '$1，')
-        .replace(/([\u4e00-\u9fa5])\s+!/g, '$1！')
-        .replace(/([\u4e00-\u9fa5])\s+\?/g, '$1？')
-        .replace(/⭐\s*([\d.]+[km]?)/g, '⭐ $1')
-        .replace(/🍴\s*([\d.]+[km]?)/g, '🍴 $1')
-        .replace(/👁\s*([\d.]+[km]?)/g, '👁 $1')
-        .replace(/🔗\s*(https?:\S+)/g, '<a href="$1" target="_blank">🔗 链接</a>')
-        .replace(/·\s+/g, '·')
-        .replace(/\s+/g, ' ')
-        .replace(/([\u4e00-\u9fa5])([A-Za-z])/g, '$1 $2')
-        .replace(/([A-Za-z])([\u4e00-\u9fa5])/g, '$1 $2')
-        .replace(/\s+\)/g, ')')
-        .replace(/\s+\./g, '。')
-        .replace(/。\s+/g, '。')
-        // Limit length
-        .substring(0, 600);
-      blocks[repoName] = content;
+      
+      // Parse sections
+      let sections = {};
+      
+      // Extract "你能做什么" section - match from 🚀 to next 💡 or end
+      const nengMatch = content.match(/🚀\s+\*\*你能做什么：\*\*([\s\S]*?)(?=\n\s*💡|$)/);
+      if (nengMatch) {
+        sections.neng = nengMatch[1].replace(/\n/g, ' ').trim();
+      }
+      
+      // Extract "机会" section - match from 💡 to next 🚀 or end
+      const jiMatch = content.match(/💡\s+\*\*机会：\*\*([\s\S]*?)(?=\n\s*🚀|$)/);
+      if (jiMatch) {
+        sections.ji = jiMatch[1].replace(/\n/g, ' ').trim();
+      }
+      
+      // Extract description - first line with stats
+      const lines = content.split('\n').filter(l => l.trim());
+      let descLines = [];
+      for (let line of lines) {
+        // Stop if we hit the "🚀 你能做什么" or "💡 机会" sections
+        if (line.includes('🚀') && line.includes('**你能做什么')) break;
+        if (line.includes('💡') && line.includes('**机会')) break;
+        // Skip if empty or just symbols
+        if (!line.trim() || line.trim() === '---') continue;
+        // Clean the line
+        let cleaned = line
+          .replace(/\*\*/g, '')
+          .replace(/⭐\s*([\d.]+[km]?)/g, '⭐ $1')
+          .replace(/🍴\s*([\d.]+[km]?)/g, '🍴 $1')
+          .replace(/👁\s*([\d.]+[km]?)/g, '👁 $1')
+          .replace(/🔗\s+(https?:\S+)/g, '')
+          .trim();
+        if (cleaned) descLines.push(cleaned);
+      }
+      if (descLines.length > 0) sections.desc = descLines.join(' · ');
+      
+      // Build structured HTML
+      let html = '';
+      
+      if (sections.desc) {
+        html += `<div class="ai-section"><div class="ai-section-title">📖 简介</div><div class="ai-section-content">${sections.desc}</div></div>`;
+      }
+      if (sections.neng) {
+        html += `<div class="ai-section"><div class="ai-section-title">🚀 你能做什么</div><div class="ai-section-content">${sections.neng}</div></div>`;
+      }
+      if (sections.ji) {
+        html += `<div class="ai-section ai-section-opportunity"><div class="ai-section-title">💡 商业机会</div><div class="ai-section-content">${sections.ji}</div></div>`;
+      }
+      
+      blocks[repoName] = html;
     }
     return blocks;
   }
