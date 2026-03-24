@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "skills": {
+    "openclaw-tavily-search": {
+      "version": "0.1.0",
+      "installedAt": 1773912162484
+    },
+    "summarize": {
+      "version": "1.0.0",
+      "installedAt": 1773912164132
+    },
+    "agent-browser": {
+      "version": "0.2.0",
+      "installedAt": 1773912165765
+    },
+    "find-skills": {
+      "version": "0.1.0",
+      "installedAt": 1773912167356
+    },
+    "github": {
+      "version": "1.0.0",
+      "installedAt": 1773912169321
+    },
+    "obsidian": {
+      "version": "1.0.0",
+      "installedAt": 1773912170903
+    },
+    "weather": {
+      "version": "1.0.0",
+      "installedAt": 1773912172523
+    },
+    "tencentcloud-lighthouse-skill": {
+      "version": "1.0.0",
+      "installedAt": 1773912174665
+    },
+    "tencent-docs": {
+      "version": "1.0.16",
+      "installedAt": 1773912178085
+    },
+    "tencent-cos-skill": {
+      "version": "1.0.6",
+      "installedAt": 1773912180318
+    },
+    "skill-vetter": {
+      "version": "1.0.0",
+      "installedAt": 1774145310837
+    },
+    "self-improving-agent": {
+      "version": "1.0.11",
+      "installedAt": 1774145654299
+    },
+    "proactive-agent": {
+      "version": "3.1.0",
+      "installedAt": 1774145734293
+    },
+    "brave-search": {
+      "version": "1.0.1",
+      "installedAt": 1774146312429
+    },
+    "getnote": {
+      "version": "1.3.1",
+      "installedAt": 1774151385375
+    },
+    "notes": {
+      "version": "1.1.3",
+      "installedAt": 1774152350458
+    }
+  }
+}

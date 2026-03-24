@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="概览 - DataHub">
+  <div class="page-header">
+    <h1 class="page-title">📊 概览</h1>
+    <p class="page-desc">你的个人数据指挥中心</p>
+  </div>
+
+  <div class="grid-stats" id="stats">
+    <div class="stat-card">
+      <div class="stat-card-value" id="stat-sources">-</div>
+      <div class="stat-card-label">数据源</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-value" id="stat-reports">-</div>
+      <div class="stat-card-label">报告总数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-value" id="stat-bookmarks">-</div>
+      <div class="stat-card-label">我的收藏</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-value" id="stat-annotations">-</div>
+      <div class="stat-card-label">我的标注</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">📂 数据源</h2>
+      <a href="/sources" class="badge badge-primary">查看全部</a>
+    </div>
+    <div class="source-grid" id="sources">
+      <div class="loading"><div class="spinner"></div>加载中...</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">📄 最新报告</h2>
+    </div>
+    <div class="report-list" id="latest-reports">
+      <div class="loading"><div class="spinner"></div>加载中...</div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const API = '/api';
+
+  async function loadStats() {
+    const data = await fetch(`${API}/stats`).then(r => r.json());
+    document.getElementById('stat-sources').textContent = data.sources;
+    document.getElementById('stat-reports').textContent = data.reports;
+    document.getElementById('stat-bookmarks').textContent = data.bookmarks;
+    document.getElementById('stat-annotations').textContent = data.annotations;
+  }
+
+  async function loadSources() {
+    const sources = await fetch(`${API}/sources`).then(r => r.json());
+    const el = document.getElementById('sources');
+    if (sources.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📂</div><div class="empty-state-title">暂无数据源</div></div>';
+      return;
+    }
+    el.innerHTML = sources.map(s => `
+      <a href="/?source=${s.id}" class="source-card">
+        <div class="source-icon">${s.icon || '📊'}</div>
+        <div class="source-info">
+          <h3>${s.name}</h3>
+          <p>${s.description || ''}</p>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  async function loadLatestReports() {
+    const reports = await fetch(`${API}/reports?limit=5`).then(r => r.json());
+    const el = document.getElementById('latest-reports');
+    if (reports.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📄</div><div class="empty-state-title">暂无报告</div></div>';
+      return;
+    }
+    el.innerHTML = reports.map(r => `
+      <a href="/report/${r.id}" class="report-list-item">
+        <div class="report-list-item-left">
+          <span class="badge">${r.source_id}</span>
+          <span class="report-date">${r.date}</span>
+        </div>
+        <span class="badge">${r.repos ? r.repos.length : 0} repos</span>
+      </a>
+    `).join('');
+  }
+
+  loadStats();
+  loadSources();
+  loadLatestReports();
+</script>

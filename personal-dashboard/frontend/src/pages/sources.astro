@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="数据源 - DataHub">
+  <div class="page-header">
+    <h1 class="page-title">📂 数据源</h1>
+    <p class="page-desc">管理你的所有数据订阅</p>
+  </div>
+
+  <div class="source-grid" id="sources">
+    <div class="loading"><div class="spinner"></div>加载中...</div>
+  </div>
+
+  <div class="card" style="margin-top: 24px;">
+    <div class="card-header">
+      <h2 class="card-title">📄 所有报告</h2>
+      <div class="filter-bar">
+        <select id="source-filter">
+          <option value="">全部数据源</option>
+        </select>
+      </div>
+    </div>
+    <div class="report-list" id="reports">
+      <div class="loading"><div class="spinner"></div>加载中...</div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const API = '/api';
+  let currentSource = '';
+
+  async function loadSources() {
+    const sources = await fetch(`${API}/sources`).then(r => r.json());
+    const el = document.getElementById('sources');
+    const filter = document.getElementById('source-filter');
+
+    sources.forEach(s => {
+      filter.innerHTML += `<option value="${s.id}">${s.name}</option>`;
+    });
+
+    if (sources.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📂</div><div class="empty-state-title">暂无数据源</div></div>';
+      return;
+    }
+
+    el.innerHTML = sources.map(s => `
+      <div class="source-card">
+        <div class="source-icon">${s.icon || '📊'}</div>
+        <div class="source-info">
+          <h3>${s.name}</h3>
+          <p>${s.description || ''}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function loadReports(sourceId = '') {
+    const url = sourceId ? `${API}/reports?source_id=${sourceId}&limit=50` : `${API}/reports?limit=50`;
+    const reports = await fetch(url).then(r => r.json());
+    const el = document.getElementById('reports');
+
+    if (reports.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📄</div><div class="empty-state-title">暂无报告</div></div>';
+      return;
+    }
+
+    el.innerHTML = reports.map(r => `
+      <a href="/report/${r.id}" class="report-list-item">
+        <div class="report-list-item-left">
+          <span class="badge">${r.source_id}</span>
+          <span class="report-date">${r.date}</span>
+        </div>
+        <span class="badge">${r.repos ? r.repos.length : 0} repos</span>
+      </a>
+    `).join('');
+  }
+
+  document.getElementById('source-filter').addEventListener('change', (e) => {
+    currentSource = e.target.value;
+    loadReports(currentSource);
+  });
+
+  loadSources();
+  loadReports();
+</script>

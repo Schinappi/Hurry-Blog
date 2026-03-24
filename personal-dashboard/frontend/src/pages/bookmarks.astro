@@ -1,0 +1,234 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="收藏 - DataHub">
+  <div class="page-header">
+    <h1 class="page-title">🔖 收藏</h1>
+    <p class="page-desc">你收藏的所有 Repo 及其评论</p>
+  </div>
+
+  <div class="filter-bar">
+    <select id="source-filter">
+      <option value="">全部数据源</option>
+    </select>
+  </div>
+
+  <div class="repo-grid" id="bookmarks">
+    <div class="loading"><div class="spinner"></div>加载中...</div>
+  </div>
+</Layout>
+
+<style>
+  .repo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .repo-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s;
+  }
+  .repo-card:hover {
+    border-color: var(--accent);
+  }
+  .repo-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .repo-card-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .repo-card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-all;
+    margin-bottom: 4px;
+  }
+  .repo-card-name a {
+    color: var(--accent-hover);
+  }
+  .repo-card-source {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .repo-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+  .repo-card-meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .comments-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .comments-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+  .comment-item {
+    background: var(--bg-primary);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .comment-time {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .comment-report {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+  .comment-content {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .comment-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .comment-input {
+    flex: 1;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--text-primary);
+    font-size: 13px;
+  }
+  .comment-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .empty-comments {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+</style>
+
+<script>
+  const API = '/api';
+  let currentSource = '';
+  let allAnnotations = [];
+
+  async function loadBookmarks(sourceId = '') {
+    const url = sourceId ? `${API}/bookmarks?source_id=${sourceId}` : `${API}/bookmarks`;
+    const bookmarks = await fetch(url).then(r => r.json());
+    allAnnotations = await fetch(`${API}/annotations`).then(r => r.json());
+    
+    const el = document.getElementById('bookmarks');
+
+    if (bookmarks.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔖</div><div class="empty-state-title">暂无收藏</div><p class="page-desc">在报告页面点击 ☆ 来收藏 Repo</p></div>';
+      return;
+    }
+
+    el.innerHTML = bookmarks.map((b, i) => {
+      const repoAnnotations = allAnnotations.filter(a => a.repo_name === b.repo_name);
+      return `
+        <div class="repo-card">
+          <div class="repo-card-header">
+            <div class="repo-card-title">
+              <div class="repo-card-name">
+                <a href="/report/${b.report_id}">${b.repo_name}</a>
+              </div>
+              <div class="repo-card-source">
+                <span class="badge">${b.source_name}</span>
+                <span>📅 ${b.date}</span>
+              </div>
+            </div>
+          </div>
+          <div class="repo-card-footer">
+            <span class="repo-card-meta">💬 ${repoAnnotations.length} 条评论</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-ghost btn-bookmark active" onclick="removeBookmark(${b.report_id}, '${b.repo_name.replace(/'/g, "\\'")}')" title="取消收藏">★</button>
+              <button class="btn btn-ghost" onclick="goToReport(${b.report_id})" title="查看报告">🔗</button>
+            </div>
+          </div>
+          ${repoAnnotations.length > 0 ? `
+          <div class="comments-section">
+            <div class="comments-title">💬 评论</div>
+            ${repoAnnotations.map(a => `
+              <div class="comment-item">
+                <div class="comment-header">
+                  <span class="comment-time">${new Date(a.created_at).toLocaleString('zh-CN')}<span class="comment-report">${a.report_id}</span></span>
+                  <button class="btn btn-ghost" style="padding:2px 6px;font-size:11px;" onclick="deleteAnnotation(${a.id})">🗑</button>
+                </div>
+                <div class="comment-content">${a.content}</div>
+              </div>
+            `).join('')}
+          </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function goToReport(reportId) {
+    window.location.href = `/report/${reportId}`;
+  }
+
+  async function removeBookmark(reportId, repoName) {
+    if (!confirm('确定取消收藏？')) return;
+    await fetch(`${API}/bookmarks`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ report_id: reportId, repo_name: repoName })
+    });
+    loadBookmarks(currentSource);
+  }
+
+  async function deleteAnnotation(id) {
+    if (!confirm('确定删除这条评论？')) return;
+    await fetch(`${API}/annotations/${id}`, { method: 'DELETE' });
+    loadBookmarks(currentSource);
+  }
+
+  async function loadSources() {
+    const sources = await fetch(`${API}/sources`).then(r => r.json());
+    const filter = document.getElementById('source-filter');
+    sources.forEach(s => {
+      filter.innerHTML += `<option value="${s.id}">${s.name}</option>`;
+    });
+  }
+
+  document.getElementById('source-filter').addEventListener('change', (e) => {
+    currentSource = e.target.value;
+    loadBookmarks(currentSource);
+  });
+
+  loadSources();
+  loadBookmarks();
+</script>

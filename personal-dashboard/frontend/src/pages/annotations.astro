@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="标注 - DataHub">
+  <div class="page-header">
+    <h1 class="page-title">📝 标注</h1>
+    <p class="page-desc">你在报告上做的所有笔记</p>
+  </div>
+
+  <div id="annotations">
+    <div class="loading"><div class="spinner"></div>加载中...</div>
+  </div>
+</Layout>
+
+<script>
+  const API = '/api';
+
+  async function loadAnnotations() {
+    const annotations = await fetch(`${API}/annotations`).then(r => r.json());
+    const el = document.getElementById('annotations');
+
+    if (annotations.length === 0) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📝</div><div class="empty-state-title">暂无标注</div><p class="page-desc">在报告页面点击 📝 来添加笔记</p></div>';
+      return;
+    }
+
+    el.innerHTML = annotations.map(a => `
+      <div class="annotation-item">
+        <div class="annotation-header">
+          <span class="annotation-meta">
+            ${new Date(a.created_at).toLocaleString('zh-CN')}
+            ${a.report_id ? `<a href="/report/${a.report_id}" class="badge" style="margin-left:8px;">报告 #${a.report_id}</a>` : ''}
+            ${a.repo_name ? `<span class="annotation-repo">${a.repo_name}</span>` : ''}
+          </span>
+          <button class="btn btn-ghost" onclick="deleteAnnotation(${a.id})">🗑</button>
+        </div>
+        <div class="annotation-content">${a.content}</div>
+      </div>
+    `).join('');
+  }
+
+  async function deleteAnnotation(id) {
+    if (!confirm('确定删除这条标注？')) return;
+    await fetch(`${API}/annotations/${id}`, { method: 'DELETE' });
+    loadAnnotations();
+  }
+
+  loadAnnotations();
+</script>

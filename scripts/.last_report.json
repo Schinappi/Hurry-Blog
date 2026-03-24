@@ -1,0 +1,28 @@
+{
+  "anomalies": [
+    {
+      "name": "CoderLuii/HolyClaude",
+      "desc": "AI coding workstation: Claude Code + web UI + 5 AI CLIs + headless browser + 50+ tools",
+      "lang": "Dockerfile",
+      "url": "https://github.com/CoderLuii/HolyClaude",
+      "stars": 7,
+      "age_h": 3.3,
+      "score": 35,
+      "label": "🔥 7⭐ 高密度 (2.1/h)",
+      "has_history": true
+    },
+    {
+      "name": "jackyliang/jit-semantic-search",
+      "desc": "Semantic search without pre-processing. Query any text corpus instantly — no embeddings, no vector store, no index.",
+      "lang": "Python",
+      "url": "https://github.com/jackyliang/jit-semantic-search",
+      "stars": 6,
+      "age_h": 3.3,
+      "score": 18,
+      "label": "⚠️ 6⭐ 活跃新 (1.8/h)",
+      "has_history": true
+    }
+  ],
+  "report": "🔭 **GitHub New Repo 异常 Star 监控** | 2026-03-22 03:16 UTC\n━━━━━━━━━━━━━━━\n📅 统计窗口：最近 1 天新 repo | 检出 **2** 个异常\n\n**1. 📈 CoderLuii/HolyClaude**\n   📌 AI coding workstation: Claude Code + web UI + 5 AI CLIs + headless browser + 50+ tools\n   🔥 7⭐ 高密度 (2.1/h) | Dockerfile | https://github.com/CoderLuii/HolyClaude\n\n**2. 📈 jackyliang/jit-semantic-search**\n   📌 Semantic search without pre-processing. Query any text corpus instantly — no embeddings, no vector store, no index.\n   ⚠️ 6⭐ 活跃新 (1.8/h) | Python | https://github.com/jackyliang/jit-semantic-search\n\n───\n_🔥 高密度 / ⚠️ 活跃新 / 📈 增量检测_",
+  "ts": "2026-03-22T03:16:32.191937+00:00"
+}

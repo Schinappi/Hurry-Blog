@@ -1,0 +1,230 @@
+{
+  "repos": [
+    {
+      "rank": "1",
+      "name": "Crosstalk-Solutions/project-nomad",
+      "stars": "3.7k",
+      "forks": "355",
+      "lang": "TypeScript",
+      "desc": "Project N.O.M.A.D, is a self-contained, offline survival computer packed with critical tools, knowledge, and AI to keep you informed and empowered—anytime, anywhere.",
+      "gh_url": "https://github.com/Crosstalk-Solutions/project-nomad"
+    },
+    {
+      "rank": "",
+      "name": "mattpocock/skills",
+      "stars": "8.6k",
+      "forks": "698",
+      "lang": "Shell",
+      "desc": "My personal directory of skills, straight from my .claude directory.",
+      "gh_url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "rank": "",
+      "name": "obra/superpowers",
+      "stars": "103.5k",
+      "forks": "8.3k",
+      "lang": "Shell",
+      "desc": "An agentic skills framework & software development methodology that works.",
+      "gh_url": "https://github.com/obra/superpowers"
+    },
+    {
+      "rank": "",
+      "name": "garrytan/gstack",
+      "stars": "33.1k",
+      "forks": "4k",
+      "lang": "TypeScript",
+      "desc": "Use Garry Tan's exact Claude Code setup: 15 opinionated tools that serve as CEO, Designer, Eng Manager, Release Manager, Doc Engineer, and QA",
+      "gh_url": "https://github.com/garrytan/gstack"
+    },
+    {
+      "rank": "",
+      "name": "tw93/Mole",
+      "stars": "43.1k",
+      "forks": "1.2k",
+      "lang": "Shell",
+      "desc": "🐹 Deep clean and optimize your Mac.",
+      "gh_url": "https://github.com/tw93/Mole"
+    },
+    {
+      "rank": "",
+      "name": "TauricResearch/TradingAgents",
+      "stars": "35.5k",
+      "forks": "6.8k",
+      "lang": "Python",
+      "desc": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+      "gh_url": "https://github.com/TauricResearch/TradingAgents"
+    },
+    {
+      "rank": "",
+      "name": "opendataloader-project/opendataloader-pdf",
+      "stars": "7k",
+      "forks": "494",
+      "lang": "Java",
+      "desc": "PDF Parser for AI-ready data. Automate PDF accessibility. Open-source.",
+      "gh_url": "https://github.com/opendataloader-project/opendataloader-pdf"
+    },
+    {
+      "rank": "",
+      "name": "KittenML/KittenTTS",
+      "stars": "11.8k",
+      "forks": "645",
+      "lang": "Python",
+      "desc": "State-of-the-art TTS model under 25MB 😻",
+      "gh_url": "https://github.com/KittenML/KittenTTS"
+    },
+    {
+      "rank": "",
+      "name": "msitarzewski/agency-agents",
+      "stars": "55.7k",
+      "forks": "8.4k",
+      "lang": "Shell",
+      "desc": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
+      "gh_url": "https://github.com/msitarzewski/agency-agents"
+    },
+    {
+      "rank": "",
+      "name": "karpathy/autoresearch",
+      "stars": "46.5k",
+      "forks": "6.5k",
+      "lang": "Python",
+      "desc": "AI agents running research on single-GPU nanochat training automatically",
+      "gh_url": "https://github.com/karpathy/autoresearch"
+    },
+    {
+      "rank": "",
+      "name": "daytonaio/daytona",
+      "stars": "68.8k",
+      "forks": "5.3k",
+      "lang": "TypeScript",
+      "desc": "Daytona is a Secure and Elastic Infrastructure for Running AI-Generated Code",
+      "gh_url": "https://github.com/daytonaio/daytona"
+    },
+    {
+      "rank": "",
+      "name": "jackwener/opencli",
+      "stars": "2.8k",
+      "forks": "256",
+      "lang": "TypeScript",
+      "desc": "Make any website your CLI. A powerful, AI-native runtime for seamless browser automation and dynamic web data extraction.",
+      "gh_url": "https://github.com/jackwener/opencli"
+    },
+    {
+      "rank": "",
+      "name": "zerobootdev/zeroboot",
+      "stars": "930",
+      "forks": "33",
+      "lang": "Rust",
+      "desc": "Sub-millisecond VM sandboxes for AI agents via copy-on-write forking",
+      "gh_url": "https://github.com/zerobootdev/zeroboot"
+    },
+    {
+      "rank": "",
+      "name": "anthropics/claude-plugins-official",
+      "stars": "13k",
+      "forks": "1.3k",
+      "lang": "Python",
+      "desc": "Official, Anthropic-managed directory of high quality Claude Code Plugins.",
+      "gh_url": "https://github.com/anthropics/claude-plugins-official"
+    },
+    {
+      "rank": "",
+      "name": "anthropics/claude-code",
+      "stars": "80.9k",
+      "forks": "6.7k",
+      "lang": "Shell",
+      "desc": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
+      "gh_url": "https://github.com/anthropics/claude-code"
+    },
+    {
+      "rank": "",
+      "name": "NVIDIA/NemoClaw",
+      "stars": "13.1k",
+      "forks": "1.3k",
+      "lang": "JavaScript",
+      "desc": "NVIDIA plugin for secure installation of OpenClaw",
+      "gh_url": "https://github.com/NVIDIA/NemoClaw"
+    },
+    {
+      "rank": "",
+      "name": "iOfficeAI/AionUi",
+      "stars": "19.6k",
+      "forks": "1.6k",
+      "lang": "TypeScript",
+      "desc": "Free, local, open-source 24/7 Cowork app and OpenClaw for Gemini CLI, Claude Code, Codex, OpenCode, Qwen Code, Goose CLI, Auggie, and more | 🌟 Star if you like it!",
+      "gh_url": "https://github.com/iOfficeAI/AionUi"
+    },
+    {
+      "rank": "",
+      "name": "jarrodwatts/claude-hud",
+      "stars": "8.7k",
+      "forks": "358",
+      "lang": "JavaScript",
+      "desc": "A Claude Code plugin that shows what's happening - context usage, active tools, running agents, and todo progress",
+      "gh_url": "https://github.com/jarrodwatts/claude-hud"
+    },
+    {
+      "rank": "",
+      "name": "FujiwaraChoki/MoneyPrinterV2",
+      "stars": "17k",
+      "forks": "1.8k",
+      "lang": "Python",
+      "desc": "Automate the process of making money online.",
+      "gh_url": "https://github.com/FujiwaraChoki/MoneyPrinterV2"
+    },
+    {
+      "rank": "",
+      "name": "vas3k/TaxHacker",
+      "stars": "2.2k",
+      "forks": "293",
+      "lang": "TypeScript",
+      "desc": "Self-hosted AI accounting app. LLM analyzer for receipts, invoices, transactions with custom prompts and categories",
+      "gh_url": "https://github.com/vas3k/TaxHacker"
+    },
+    {
+      "rank": "",
+      "name": "louis-e/arnis",
+      "stars": "12.1k",
+      "forks": "1k",
+      "lang": "Rust",
+      "desc": "Generate any location from the real world in Minecraft with a high level of detail.",
+      "gh_url": "https://github.com/louis-e/arnis"
+    },
+    {
+      "rank": "",
+      "name": "langchain-ai/open-swe",
+      "stars": "7.9k",
+      "forks": "940",
+      "lang": "Python",
+      "desc": "An Open-Source Asynchronous Coding Agent",
+      "gh_url": "https://github.com/langchain-ai/open-swe"
+    },
+    {
+      "rank": "",
+      "name": "anomalyco/opencode",
+      "stars": "127.4k",
+      "forks": "13.5k",
+      "lang": "TypeScript",
+      "desc": "The open source coding agent.",
+      "gh_url": "https://github.com/anomalyco/opencode"
+    },
+    {
+      "rank": "",
+      "name": "cockpit-project/cockpit",
+      "stars": "13.7k",
+      "forks": "1.2k",
+      "lang": "JavaScript",
+      "desc": "Cockpit is a web-based graphical interface for servers.",
+      "gh_url": "https://github.com/cockpit-project/cockpit"
+    },
+    {
+      "rank": "",
+      "name": "microsoft/aspire",
+      "stars": "5.6k",
+      "forks": "831",
+      "lang": "TypeScript",
+      "desc": "Aspire is the tool for code-first, extensible, observable dev and deploy.",
+      "gh_url": "https://github.com/microsoft/aspire"
+    }
+  ],
+  "ts": "2026-03-22T03:25:56.561479+00:00"
+}
