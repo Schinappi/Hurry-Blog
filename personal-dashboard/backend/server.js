@@ -456,6 +456,7 @@ app.post('/api/rss/fetch/:id', (req, res) => {
     `
 import sqlite3
 import urllib.request
+import ssl
 import xml.etree.ElementTree as ET
 from datetime import datetime
 
@@ -465,19 +466,35 @@ SOURCE_URL = '${source.url}'
 HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; DataHub RSS Tracker/1.0)'}
 
 def fetch_rss(url):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=15) as response:
-        content = response.read().decode('utf-8', errors='replace')
-    root = ET.fromstring(content)
-    items = []
-    for item in root.findall('.//item') + root.findall('.//entry'):
-        title = item.findtext('title', '') or item.findtext('name', '')
-        link = item.findtext('link', '') or item.findtext('url', '')
-        desc = item.findtext('description', '') or item.findtext('summary', '') or item.findtext('content', '')
-        pub = item.findtext('pubDate', '') or item.findtext('published', '') or item.findtext('updated', '')
-        if title and link:
-            items.append({'title': title.strip()[:500], 'link': link.strip(), 'desc': desc.strip()[:500] if desc else '', 'pub': pub})
-    return items
+    # Try with SSL verification first, then fall back to unverified
+    for verify in [True, False]:
+        for scheme in [url, url.replace('https://', 'http://'), url.replace('http://', 'https://')]:
+            if not scheme.startswith('http'):
+                continue
+            ctx = ssl.create_default_context()
+            if not verify:
+                ctx.check_hostname = False
+                ctx.verify_mode = ssl.CERT_NONE
+            req = urllib.request.Request(scheme, headers=HEADERS)
+            try:
+                with urllib.request.urlopen(req, timeout=15, context=ctx) as response:
+                    content = response.read().decode('utf-8', errors='replace')
+                root = ET.fromstring(content)
+                items = []
+                for item in root.findall('.//item') + root.findall('.//entry'):
+                    title = item.findtext('title', '') or item.findtext('name', '')
+                    link = item.findtext('link', '') or item.findtext('url', '')
+                    if isinstance(link, list):
+                        link = link[0].get('href', '') if link else ''
+                    desc = item.findtext('description', '') or item.findtext('summary', '') or item.findtext('content', '')
+                    pub = item.findtext('pubDate', '') or item.findtext('published', '') or item.findtext('updated', '')
+                    if title and link:
+                        items.append({'title': title.strip()[:500], 'link': link.strip()[:2000], 'desc': desc.strip()[:500] if desc else '', 'pub': pub})
+                return items, scheme
+            except Exception as e:
+                last_err = str(e)
+                continue
+    return [], last_err
 
 def parse_date(s):
     if not s: return None
@@ -490,16 +507,19 @@ def parse_date(s):
 conn = sqlite3.connect(DB_PATH)
 cur = conn.cursor()
 try:
-    items = fetch_rss(SOURCE_URL)
-    saved = 0
-    for item in items:
-        pd = parse_date(item['pub'])
-        pds = pd.strftime('%Y-%m-%d %H:%M:%S') if pd else None
-        cur.execute('INSERT OR IGNORE INTO rss_articles (source_id, title, link, description, pub_date) VALUES (?, ?, ?, ?, ?)',
-            (SOURCE_ID, item['title'], item['link'], item['desc'], pds))
-        if cur.rowcount > 0: saved += 1
-    conn.commit()
-    print(f'Saved {saved} articles')
+    items, final_url = fetch_rss(SOURCE_URL)
+    if not items:
+        print(f'No articles found (error: {final_url})')
+    else:
+        saved = 0
+        for item in items:
+            pd = parse_date(item['pub'])
+            pds = pd.strftime('%Y-%m-%d %H:%M:%S') if pd else None
+            cur.execute('INSERT OR IGNORE INTO rss_articles (source_id, title, link, description, pub_date) VALUES (?, ?, ?, ?, ?)',
+                (SOURCE_ID, item['title'], item['link'], item['desc'], pds))
+            if cur.rowcount > 0: saved += 1
+        conn.commit()
+        print(f'OK:{saved}:{len(items)}:{final_url}')
 except Exception as e:
     print(f'Error: {e}')
 conn.close()
