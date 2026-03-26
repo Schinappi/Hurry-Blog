@@ -174,8 +174,8 @@ def generate_ai_analysis(repos, gh_map):
     for name in INTOS:
         analysis[name] = INTOS[name]
     
-    # 没有 INTOS 的 repo 生成分析
-    for r in repos[:10]:
+    # 没有 INTOS 的 repo 生成分析（处理所有 repo，不限制数量）
+    for r in repos:
         name = r["name"]
         if name in analysis:
             continue
@@ -303,7 +303,7 @@ def build_report(repos, gh_data_map, ai_analysis=None):
         ""
     ]
 
-    for i, r in enumerate(repos[:10], 1):
+    for i, r in enumerate(repos, 1):
         name = r["name"]
         gh = gh_data_map.get(name, {})
         # 优先用 AI 分析，没有则用 GitHub 描述
@@ -322,9 +322,9 @@ def build_report(repos, gh_data_map, ai_analysis=None):
             lines.append(f"   💡 {intro}")
         lines.append("")
 
-    # 语言分布
+    # 语言分布（统计所有 repo）
     langs = {}
-    for r in repos[:10]:
+    for r in repos:
         l = r.get("lang") or "未知"
         langs[l] = langs.get(l, 0) + 1
     top_langs = sorted(langs.items(), key=lambda x: x[1], reverse=True)
@@ -365,7 +365,7 @@ def main():
         detail = gh_detail(name)
         if detail:
             gh_map[name] = detail
-        time.sleep(0.3)
+        time.sleep(0.1)  # 减小延迟，GitHub API 有速率限制，这里用较短间隔
 
     # 生成 AI 深度分析
     print("  -> 生成 AI 深度分析...")

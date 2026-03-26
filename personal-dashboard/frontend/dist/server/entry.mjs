@@ -1,6 +1,6 @@
 import { renderers } from './renderers.mjs';
 import { c as createExports, s as serverEntrypointModule } from './chunks/_@astrojs-ssr-adapter_Cuu20JzZ.mjs';
-import { manifest } from './manifest_MM--lFRx.mjs';
+import { manifest } from './manifest_up6BZ5O0.mjs';
 
 const serverIslandMap = new Map();;
 
@@ -9,16 +9,18 @@ const _page1 = () => import('./pages/annotations.astro.mjs');
 const _page2 = () => import('./pages/api/_---path_.astro.mjs');
 const _page3 = () => import('./pages/bookmarks.astro.mjs');
 const _page4 = () => import('./pages/report/_id_.astro.mjs');
-const _page5 = () => import('./pages/sources.astro.mjs');
-const _page6 = () => import('./pages/index.astro.mjs');
+const _page5 = () => import('./pages/rss.astro.mjs');
+const _page6 = () => import('./pages/sources.astro.mjs');
+const _page7 = () => import('./pages/index.astro.mjs');
 const pageMap = new Map([
     ["node_modules/astro/dist/assets/endpoint/node.js", _page0],
     ["src/pages/annotations.astro", _page1],
     ["src/pages/api/[...path].ts", _page2],
     ["src/pages/bookmarks.astro", _page3],
     ["src/pages/report/[id].astro", _page4],
-    ["src/pages/sources.astro", _page5],
-    ["src/pages/index.astro", _page6]
+    ["src/pages/rss.astro", _page5],
+    ["src/pages/sources.astro", _page6],
+    ["src/pages/index.astro", _page7]
 ]);
 
 const _manifest = Object.assign(manifest, {

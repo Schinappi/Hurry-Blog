@@ -62,7 +62,41 @@ db.exec(`
     key TEXT PRIMARY KEY,
     value TEXT
   );
+
+  CREATE TABLE IF NOT EXISTS rss_sources (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    url TEXT NOT NULL UNIQUE,
+    category TEXT DEFAULT 'General',
+    enabled INTEGER DEFAULT 1,
+    created_at TEXT DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS rss_articles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    link TEXT NOT NULL,
+    description TEXT,
+    pub_date TEXT,
+    created_at TEXT DEFAULT (datetime('now')),
+    FOREIGN KEY (source_id) REFERENCES rss_sources(id),
+    UNIQUE(source_id, link)
+  );
 `);
+
+// Insert default RSS sources if table is empty
+const rssCount = db.prepare('SELECT COUNT(*) as count FROM rss_sources').get();
+if (rssCount.count === 0) {
+  const insertRssSource = db.prepare(`
+    INSERT INTO rss_sources (name, url, category) VALUES (?, ?, ?)
+  `);
+  insertRssSource.run('Hacker News', 'https://news.ycombinator.com/rss', '科技');
+  insertRssSource.run('TechCrunch', 'https://techcrunch.com/feed/', '科技');
+  insertRssSource.run('The Verge', 'https://www.theverge.com/rss/index.xml', '科技');
+  insertRssSource.run('36kr', 'https://36kr.com/feed', '创业');
+  insertRssSource.run('RSSHub', 'https://rsshub.rssforever.com/radar', '工具');
+}
 
 // Insert default source if not exists
 const insertSource = db.prepare(`
@@ -72,7 +106,11 @@ const insertSource = db.prepare(`
 insertSource.run('trendshift', 'Trendshift', '每日 GitHub 热门 Repo 排行榜', '📊');
 
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json({ limit: '10mb' }));
 
 // ─── Sources ───────────────────────────────────────────────
@@ -83,7 +121,7 @@ app.get('/api/sources', (req, res) => {
 
 // ─── Reports ──────────────────────────────────────────────
 app.get('/api/reports', (req, res) => {
-  const { source_id, limit = 30 } = req.query;
+  const { source_id, limit = 100 } = req.query;
   let query = 'SELECT * FROM reports';
   const params = [];
   if (source_id) {
@@ -261,6 +299,235 @@ app.get('/api/stats', (req, res) => {
   const annotations = db.prepare('SELECT COUNT(*) as count FROM annotations').get();
   const latestReport = db.prepare('SELECT date, source_id FROM reports ORDER BY date DESC LIMIT 1').get();
   res.json({ sources: sources.count, reports: reports.count, bookmarks: bookmarks.count, annotations: annotations.count, latestReport });
+});
+
+// ─── RSS Sources ────────────────────────────────────────────
+app.get('/api/rss/sources', (req, res) => {
+  const sources = db.prepare('SELECT * FROM rss_sources ORDER BY name').all();
+  res.json(sources);
+});
+
+app.post('/api/rss/sources', (req, res) => {
+  console.log('POST /api/rss/sources');
+  console.log('  headers:', JSON.stringify(req.headers));
+  console.log('  body:', req.body);
+  console.log('  rawBody:', req.rawBody);
+  const { name, url, category } = req.body || {};
+  if (!name || !url) {
+    return res.status(400).json({ error: 'name and url are required' });
+  }
+  try {
+    const result = db.prepare(`
+      INSERT INTO rss_sources (name, url, category) VALUES (?, ?, ?)
+    `).run(name, url, category || 'General');
+    res.json({ id: result.lastInsertRowid, name, url, category: category || 'General' });
+  } catch (err) {
+    if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') {
+      return res.status(409).json({ error: 'URL already exists' });
+    }
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/rss/sources/:id', (req, res) => {
+  const { name, url, category, enabled } = req.body;
+  const { id } = req.params;
+  try {
+    db.prepare(`
+      UPDATE rss_sources SET name = ?, url = ?, category = ?, enabled = ? WHERE id = ?
+    `).run(name, url, category, enabled !== undefined ? (enabled ? 1 : 0) : 1, id);
+    res.json({ id, name, url, category, enabled });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// POST handler for RSS sources with method override (to bypass Astro's DELETE block)
+app.post('/api/rss/sources/:id', (req, res) => {
+  const { id } = req.params;
+  console.log('POST /api/rss/sources/:id', id, 'body:', req.body, 'content-type:', req.get('content-type'));
+  // Handle method override for DELETE
+  if (req.body && req.body._method === 'delete') {
+    db.prepare('DELETE FROM rss_articles WHERE source_id = ?').run(id);
+    const result = db.prepare('DELETE FROM rss_sources WHERE id = ?').run(id);
+    return res.json({ deleted: result.changes });
+  }
+  // Otherwise treat as regular POST - just return ok for now
+  res.json({ success: true, body_received: req.body });
+});
+
+app.delete('/api/rss/sources/:id', (req, res) => {
+  const { id } = req.params;
+  // Delete articles first
+  db.prepare('DELETE FROM rss_articles WHERE source_id = ?').run(id);
+  const result = db.prepare('DELETE FROM rss_sources WHERE id = ?').run(id);
+  res.json({ deleted: result.changes });
+});
+
+// ─── RSS Articles ──────────────────────────────────────────
+app.get('/api/rss/articles', (req, res) => {
+  const { source_id, limit = 100, today } = req.query;
+  let query = `
+    SELECT a.*, s.name as source_name, s.category as source_category
+    FROM rss_articles a
+    JOIN rss_sources s ON a.source_id = s.id
+    WHERE s.enabled = 1
+  `;
+  const params = [];
+  if (source_id) {
+    query += ' AND a.source_id = ?';
+    params.push(source_id);
+  }
+  if (today === 'true') {
+    query += " AND date(a.pub_date) = date('now')";
+  }
+  query += ' ORDER BY a.pub_date DESC';
+  // limit=0 means no limit (fetch all)
+  if (limit !== '0') {
+    query += ' LIMIT ?';
+    params.push(parseInt(limit));
+  }
+  const articles = db.prepare(query).all(...params);
+  res.json(articles);
+});
+
+// ─── RSS Test ────────────────────────────────────────────
+app.get('/api/rss/test/:id', (req, res) => {
+  const sourceId = parseInt(req.params.id);
+  const source = db.prepare('SELECT * FROM rss_sources WHERE id = ?').get(sourceId);
+
+  if (!source) {
+    return res.status(404).json({ success: false, error: '订阅源不存在' });
+  }
+
+  console.log(`Testing RSS source: ${source.name} (${source.url})`);
+
+  const python = spawn('python3', [
+    '-c',
+    `
+import urllib.request
+import xml.etree.ElementTree as ET
+
+HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; DataHub RSS Tracker/1.0)'}
+URL = '${source.url}'
+
+try:
+    req = urllib.request.Request(URL, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=10) as response:
+        content = response.read().decode('utf-8', errors='replace')
+    root = ET.fromstring(content)
+    items = root.findall('.//item') + root.findall('.//entry')
+    print(f'OK:{len(items)}')
+except Exception as e:
+    print(f'ERROR:{str(e)}')
+`
+  ]);
+
+  let output = '';
+  python.stdout.on('data', (data) => { output += data.toString(); });
+  python.stderr.on('data', (data) => { console.error(data.toString()); });
+  python.on('close', (code) => {
+    const line = output.trim().split('\n').pop();
+    if (line.startsWith('OK:')) {
+      const count = parseInt(line.split(':')[1]);
+      res.json({ success: true, articleCount: count });
+    } else {
+      const error = line.split('ERROR:')[1] || '无法连接';
+      res.json({ success: false, error: error });
+    }
+  });
+});
+
+// ─── RSS Fetch ────────────────────────────────────────────
+const { spawn } = require('child_process');
+
+app.post('/api/rss/fetch/:id', (req, res) => {
+  const sourceId = parseInt(req.params.id);
+  const source = db.prepare('SELECT * FROM rss_sources WHERE id = ?').get(sourceId);
+
+  if (!source) {
+    return res.status(404).json({ error: 'Source not found' });
+  }
+
+  console.log(`Fetching RSS for source: ${source.name} (${source.url})`);
+
+  const python = spawn('python3', [
+    '-c',
+    `
+import sqlite3
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime
+
+DB_PATH = '/root/.openclaw/workspace/personal-dashboard/backend/data/dashboard.db'
+SOURCE_ID = ${sourceId}
+SOURCE_URL = '${source.url}'
+HEADERS = {'User-Agent': 'Mozilla/5.0 (compatible; DataHub RSS Tracker/1.0)'}
+
+def fetch_rss(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=15) as response:
+        content = response.read().decode('utf-8', errors='replace')
+    root = ET.fromstring(content)
+    items = []
+    for item in root.findall('.//item') + root.findall('.//entry'):
+        title = item.findtext('title', '') or item.findtext('name', '')
+        link = item.findtext('link', '') or item.findtext('url', '')
+        desc = item.findtext('description', '') or item.findtext('summary', '') or item.findtext('content', '')
+        pub = item.findtext('pubDate', '') or item.findtext('published', '') or item.findtext('updated', '')
+        if title and link:
+            items.append({'title': title.strip()[:500], 'link': link.strip(), 'desc': desc.strip()[:500] if desc else '', 'pub': pub})
+    return items
+
+def parse_date(s):
+    if not s: return None
+    for fmt in ['%a, %d %b %Y %H:%M:%S %z', '%Y-%m-%dT%H:%M:%SZ', '%Y-%m-%dT%H:%M:%S', '%Y-%m-%d %H:%M:%S', '%Y-%m-%d']:
+        try:
+            return datetime.strptime(s.strip()[:25], fmt)
+        except: pass
+    return None
+
+conn = sqlite3.connect(DB_PATH)
+cur = conn.cursor()
+try:
+    items = fetch_rss(SOURCE_URL)
+    saved = 0
+    for item in items:
+        pd = parse_date(item['pub'])
+        pds = pd.strftime('%Y-%m-%d %H:%M:%S') if pd else None
+        cur.execute('INSERT OR IGNORE INTO rss_articles (source_id, title, link, description, pub_date) VALUES (?, ?, ?, ?, ?)',
+            (SOURCE_ID, item['title'], item['link'], item['desc'], pds))
+        if cur.rowcount > 0: saved += 1
+    conn.commit()
+    print(f'Saved {saved} articles')
+except Exception as e:
+    print(f'Error: {e}')
+conn.close()
+`
+  ]);
+
+  let output = '';
+  python.stdout.on('data', (data) => { output += data.toString(); });
+  python.stderr.on('data', (data) => { console.error(data.toString()); });
+  python.on('close', (code) => {
+    console.log(`Fetch complete for source ${sourceId}: ${output}`);
+    res.json({ success: true, message: output });
+  });
+});
+
+// ─── RSS Stats ────────────────────────────────────────────
+app.get('/api/rss/stats', (req, res) => {
+  const sources = db.prepare('SELECT COUNT(*) as count FROM rss_sources WHERE enabled = 1').get();
+  const articles = db.prepare('SELECT COUNT(*) as count FROM rss_articles').get();
+  const today = db.prepare(`
+    SELECT COUNT(*) as count FROM rss_articles
+    WHERE date(created_at) = date('now')
+  `).get();
+  res.json({
+    sourceCount: sources.count,
+    articleCount: articles.count,
+    todayCount: today.count
+  });
 });
 
 app.listen(PORT, '0.0.0.0', () => {

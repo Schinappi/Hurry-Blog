@@ -9,85 +9,268 @@ import Layout from '../layouts/Layout.astro';
   </div>
 
   <div class="dashboard-grid">
-    <div class="card report-card" id="latest-report-card">
-      <div class="loading"><div class="spinner"></div>加载中...</div>
+    <!-- GitHub 趋势榜卡片 -->
+    <div id="github-card">
+      <div class="card-loading">
+        <div class="spinner"></div>
+        <span>加载中...</span>
+      </div>
+    </div>
+
+    <!-- RSS 订阅源卡片 -->
+    <div id="rss-card">
+      <div class="card-loading">
+        <div class="spinner"></div>
+        <span>加载中...</span>
+      </div>
     </div>
   </div>
 </Layout>
 
-<style>
+<style is:global>
   .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 20px;
   }
-  .report-card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
+
+  /* Hero Card */
+  .hero-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
     cursor: pointer;
-    transition: all 0.2s;
-    min-height: 160px;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    background: linear-gradient(145deg, #2d3148 0%, #1e2235 100%);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    padding: 24px 28px;
+    min-height: 100px;
   }
-  .report-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+
+  .hero-card:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, #353b54 0%, #252a40 100%);
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(99, 102, 241, 0.2);
   }
-  .report-card-icon {
-    font-size: 48px;
-    margin-bottom: 16px;
+
+  .hero-card-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(99, 102, 241, 0.45) 0%,
+      rgba(139, 92, 246, 0.25) 100%
+    );
+    z-index: 0;
   }
-  .report-card-title {
+
+  .hero-card-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .hero-card-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-card-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .hero-card-title {
     font-size: 22px;
     font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 8px;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   }
-  .report-card-meta {
-    font-size: 14px;
-    color: var(--text-secondary);
-    margin-bottom: 16px;
+
+  .hero-card-arrow {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: all 150ms ease;
   }
-  .report-card-desc {
-    font-size: 14px;
+
+  .hero-card:hover .hero-card-arrow {
+    background: rgba(99, 102, 241, 0.35);
+    border-color: rgba(99, 102, 241, 0.45);
+    color: #ffffff;
+    transform: translateX(2px);
+  }
+
+  /* RSS Card - different accent color */
+  .rss-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    background: linear-gradient(145deg, #2d3a48 0%, #1e2a35 100%);
+    border: 1px solid rgba(255, 102, 68, 0.2);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    padding: 24px 28px;
+    min-height: 100px;
+  }
+
+  .rss-card:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, #354050 0%, #253540 100%);
+    border-color: rgba(255, 102, 68, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 102, 68, 0.15);
+  }
+
+  .rss-card-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 102, 68, 0.4) 0%,
+      rgba(255, 159, 68, 0.2) 100%
+    );
+    z-index: 0;
+  }
+
+  .rss-card:hover .rss-card-arrow {
+    background: rgba(255, 102, 68, 0.35);
+    border-color: rgba(255, 102, 68, 0.45);
+    color: #ffffff;
+    transform: translateX(2px);
+  }
+
+  .rss-card:hover .rss-card-arrow {
+    background: rgba(255, 102, 68, 0.35);
+    border-color: rgba(255, 102, 68, 0.45);
+    color: #ffffff;
+    transform: translateX(2px);
+  }
+
+  .card-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100px;
+    background: var(--bg-secondary);
+    border-radius: 1rem;
     color: var(--text-muted);
-    line-height: 1.6;
-  }
-  .report-card-arrow {
     font-size: 14px;
-    color: var(--accent-hover);
-    margin-top: 16px;
-    font-weight: 500;
+    border: 1px solid var(--border);
+  }
+
+  .spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .card-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100px;
+    background: var(--bg-secondary);
+    border-radius: 1rem;
+    border: 1px dashed var(--border);
+    color: var(--text-muted);
+    font-size: 14px;
   }
 </style>
 
 <script>
   const API = '/api';
 
-  async function loadLatestReportEntry() {
-    const reports = await fetch(`${API}/reports?limit=1`).then(r => r.json());
-    const el = document.getElementById('latest-report-card');
-    
-    if (reports.length === 0) {
-      el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📄</div><div class="empty-state-title">暂无报告</div></div>';
-      return;
+  // Load GitHub Trends Card
+  async function loadGithubCard() {
+    const el = document.getElementById('github-card');
+    try {
+      const reports = await fetch(`${API}/reports?limit=1`).then(r => r.json());
+      if (reports.length === 0) {
+        el.innerHTML = `<div class="card-empty">📄 暂无报告</div>`;
+        return;
+      }
+      const report = reports[0];
+      el.innerHTML = `
+        <div class="hero-card" onclick="location.href='/report/${report.id}'">
+          <div class="hero-card-bg"></div>
+          <div class="hero-card-body">
+            <div class="hero-card-title-group">
+              <div class="hero-card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+              </div>
+              <span class="hero-card-title">GitHub 趋势榜</span>
+            </div>
+            <div class="hero-card-arrow">→</div>
+          </div>
+        </div>
+      `;
+    } catch {
+      el.innerHTML = `<div class="card-empty">⚠️ 加载失败</div>`;
     }
-
-    const report = reports[0];
-    const repoCount = report.repos ? report.repos.length : 0;
-    
-    el.innerHTML = `
-      <div class="report-card" onclick="location.href='/report/${report.id}'">
-        <div class="report-card-icon">📊</div>
-        <div class="report-card-title">GitHub 趋势榜</div>
-        <div class="report-card-meta">📅 ${report.date} · ${repoCount} 个热门项目</div>
-        <div class="report-card-desc">每日更新 GitHub 热门项目排行榜，AI 智能分析每个项目的用途与商业机会</div>
-        <div class="report-card-arrow">查看详情 →</div>
-      </div>
-    `;
   }
 
-  loadLatestReportEntry();
+  // Load RSS Card
+  async function loadRssCard() {
+    const el = document.getElementById('rss-card');
+    try {
+      const stats = await fetch(`${API}/rss/stats`).then(r => r.json());
+      el.innerHTML = `
+        <div class="rss-card" onclick="location.href='/rss'">
+          <div class="rss-card-bg"></div>
+          <div class="hero-card-body">
+            <div class="hero-card-title-group">
+              <div class="hero-card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19.01 7.38 20 6.18 20C4.98 20 4 19.01 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/>
+                </svg>
+              </div>
+              <span class="hero-card-title">RSS 订阅源</span>
+            </div>
+            <div class="hero-card-arrow">→</div>
+          </div>
+        </div>
+      `;
+    } catch {
+      el.innerHTML = `<div class="card-empty">⚠️ 加载失败</div>`;
+    }
+  }
+
+  loadGithubCard();
+  loadRssCard();
 </script>

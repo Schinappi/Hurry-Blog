@@ -12,23 +12,31 @@ export const ALL: APIRoute = async ({ request, params }) => {
     : `${BACKEND}${queryString}`;
 
   try {
-    const headers: Record<string, string> = {};
-    for (const [key, value] of request.headers.entries()) {
-      if (key.toLowerCase() !== 'host' && key.toLowerCase() !== 'content-length') {
-        headers[key] = value;
-      }
+    // Build clean headers - don't copy from original request to avoid duplicates
+    const contentType = request.headers.get('content-type') || 'application/json';
+    const accept = request.headers.get('accept') || 'application/json';
+
+    // Read body
+    let body: ArrayBuffer | null = null;
+    const buffer = await request.arrayBuffer();
+    if (buffer.byteLength > 0) {
+      body = buffer;
+      console.log(`[Proxy] Forwarding ${request.method} to ${backendUrl}, body length: ${buffer.byteLength}`);
+    } else {
+      console.log(`[Proxy] Forwarding ${request.method} to ${backendUrl}, NO BODY`);
     }
 
-    let body: string | null = null;
-    const contentType = request.headers.get('content-type');
-    if (contentType?.includes('application/json')) {
-      const arrayBuffer = await request.arrayBuffer();
-      body = new TextDecoder().decode(arrayBuffer);
-    }
+    const fetchHeaders: Record<string, string> = {
+      'Content-Type': contentType,
+      'Accept': accept,
+      'Content-Length': buffer.byteLength.toString()
+    };
+
+    console.log(`[Proxy] ${request.method} ${url.pathname} -> ${backendUrl}`);
 
     const response = await fetch(backendUrl, {
       method: request.method,
-      headers,
+      headers: fetchHeaders,
       body,
     });
 

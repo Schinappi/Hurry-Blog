@@ -1,411 +1,204 @@
 {
-  "report": "📊 **Trendshift 今日热门 Repo（Top 10 · 按增长排序）** | 2026-03-24 22:45\n━━━━━━━━━━━━━━━\n数据来源：[trendshift.io](https://trendshift.io/) · 按当日 star 增量排名\n\n**#1 garrytan/gstack**\n   ⭐ 44.2k | 🍴 5.5k | 👁 44229 watchers | TypeScript\n   🔗 https://github.com/garrytan/gstack\n   💡 基于 GitHub 趋势分析：Use Garry Tan's exact Claude Code setup: 15 opinionated tools that serve as CEO, Designer, Eng Manager, Release Manager, Doc Engineer, and QA\n\n🚀 **你能做什么：** AI 工作流编排、多任务自动化。\n\n💡 **机会：** AI Agent 平台。关注 star 增长趋势：⭐ 44.2k，反映项目活跃度与市场需求。\n\n**#2 Lum1104/Understand-Anything**\n   ⭐ 5.8k | 🍴 447 | 👁 5781 watchers | TypeScript\n   🔗 https://github.com/Lum1104/Understand-Anything\n   💡 代码库→交互式知识图谱 · 用自然语言探索任意代码\n\n🚀 **你能做什么：** 上传或指定任意代码仓库，它构建知识图谱，让你用\"这个模块怎么运作的\"这样的问题来探索代码，适合理解陌生项目。\n\n💡 **机会：** (1) 快速接手遗留项目（新员工 onboarding 时间缩短 80%）；(2) 安全审计时快速定位敏感代码路径；(3) Code Review 时快速理解他人代码逻辑。AI 代码理解是下一个爆点方向。\n\n**#3 NousResearch/hermes-agent**\n   ⭐ 12.2k | 🍴 1.5k | 👁 12159 watchers | Python\n   🔗 https://github.com/NousResearch/hermes-agent\n   💡 基于 GitHub 趋势分析：The agent that grows with you\n\n🚀 **你能做什么：** 构建 AI Agent 工作流、AI 研究助手、AI 应用。\n\n💡 **机会：** 企业自动化流程、文献综述与实验自动化、人工智能工具。关注 star 增长趋势：⭐ 12.2k，反映项目活跃度与市场需求。\n\n**#4 hesreallyhim/awesome-claude-code**\n   ⭐ 31.5k | 🍴 2.2k | 👁 31538 watchers | Python\n   🔗 https://github.com/hesreallyhim/awesome-claude-code\n   💡 基于 GitHub 趋势分析：A curated list of awesome skills, hooks, slash-commands, agent orchestrators, applications, and plugins for Claude Code by Anthropic\n\n🚀 **你能做什么：** Claude Agent 开发、构建 AI Agent 工作流、AI 技能扩展。\n\n💡 **机会：** AI 编程助手集成、企业自动化流程、Agent 能力增强。关注 star 增长趋势：⭐ 31.5k，反映项目活跃度与市场需求。\n\n**#5 Donchitos/Claude-Code-Game-Studios**\n   ⭐ 3.8k | 🍴 511 | 👁 3797 watchers | Shell\n   🔗 https://github.com/Donchitos/Claude-Code-Game-Studios\n   💡 基于 GitHub 趋势分析：Turn Claude Code into a full game dev studio — 48 AI agents, 36 workflow skills, and a complete coordination system mirroring real studio hierarchy.\n\n🚀 **你能做什么：** Claude Agent 开发、游戏开发、构建 AI Agent 工作流。\n\n💡 **机会：** AI 编程助手集成、游戏引擎/逻辑、企业自动化流程。关注 star 增长趋势：⭐ 3.8k，反映项目活跃度与市场需求。\n\n**#6 hsliuping/TradingAgents-CN**\n   ⭐ 20.8k | 🍴 4.3k | 👁 20782 watchers | Python\n   🔗 https://github.com/hsliuping/TradingAgents-CN\n   💡 基于 GitHub 趋势分析：基于多智能体LLM的中文金融交易框架 - TradingAgents中文增强版\n\n🚀 **你能做什么：** 构建 AI Agent 工作流、量化策略研究、量化策略回测。\n\n💡 **机会：** 企业自动化流程、金融数据分析与回测、量化交易工具。关注 star 增长趋势：⭐ 20.8k，反映项目活跃度与市场需求。\n\n**#7 MiniMax-AI/skills**\n   ⭐ 3.8k | 🍴 241 | 👁 3790 watchers | C#\n   🔗 https://github.com/MiniMax-AI/skills\n   💡 MiniMax AI 技能库集合 · 开箱即用的 Agent 工具集\n\n🚀 **你能做什么：** 使用 MiniMax 官方出品的各类 AI 技能，覆盖内容生成、数据处理、编码辅助等场景，开源版本让个人也能用上经过产品验证的 skill 模板。\n\n💡 **机会：** (1) 基于开源 skill 修改，搭建私有化 AI 工作流；(2) 学习 skill 设计思路，提升自己的 AI Agent 工程能力；(3) 关注 MiniMax 的 skill 迭代节奏，跟上国内 AI 应用的最优实践。\n\n**#8 jingyaogong/minimind**\n   ⭐ 43.2k | 🍴 5.2k | 👁 43166 watchers | Python\n   🔗 https://github.com/jingyaogong/minimind\n   💡 基于 GitHub 趋势分析：🚀🚀 「大模型」2小时完全从0训练26M的小参数GPT！🌏 Train a 26M-parameter GPT from scratch in just 2h!\n\n🚀 **你能做什么：** jingyaogong 相关项目、minimind 相关项目。\n\n💡 **机会：** 等待市场验证。关注 star 增长趋势：⭐ 43.2k，反映项目活跃度与市场需求。\n\n**#9 msitarzewski/agency-agents**\n   ⭐ 61.3k | 🍴 9.2k | 👁 61335 watchers | Shell\n   🔗 https://github.com/msitarzewski/agency-agents\n   💡 基于 GitHub 趋势分析：A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.\n\n🚀 **你能做什么：** 构建 AI Agent 工作流、AI 工作流编排、多任务自动化。\n\n💡 **机会：** 企业自动化流程、AI Agent 平台。关注 star 增长趋势：⭐ 61.3k，反映项目活跃度与市场需求。\n\n**#10 affaan-m/everything-claude-code**\n   ⭐ 103.9k | 🍴 13.5k | 👁 103920 watchers | JavaScript\n   🔗 https://github.com/affaan-m/everything-claude-code\n   💡 基于 GitHub 趋势分析：The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.\n\n🚀 **你能做什么：** Claude Agent 开发、构建 AI Agent 工作流、AI 应用。\n\n💡 **机会：** AI 编程助手集成、企业自动化流程、人工智能工具。关注 star 增长趋势：⭐ 103.9k，反映项目活跃度与市场需求。\n\n───\n**语言分布：** Python(4) | TypeScript(2) | Shell(2) | C#(1) | JavaScript(1)",
+  "report": "📊 **Trendshift 今日热门 Repo（Top 10 · 按增长排序）** | 2026-03-26 09:00\n━━━━━━━━━━━━━━━\n数据来源：[trendshift.io](https://trendshift.io/) · 按当日 star 增量排名\n\n**#1 mvanhorn/last30days-skill**\n   ⭐ 7.7k | 🍴 716 | 👁 7652 watchers | Python\n   🔗 https://github.com/mvanhorn/last30days-skill\n   💡 基于 GitHub 趋势分析：AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary\n\n🚀 **你能做什么：** AI 应用、Claude Agent 开发、AI 研究助手。\n\n💡 **机会：** 人工智能工具、AI 编程助手集成、文献综述与实验自动化。关注 star 增长趋势：⭐ 7.7k，反映项目活跃度与市场需求。\n\n**#2 jackwener/opencli**\n   ⭐ 6.9k | 🍴 552 | 👁 6891 watchers | TypeScript\n   🔗 https://github.com/jackwener/opencli\n   💡 基于 GitHub 趋势分析：Make Any Website & Tool Your CLI. A universal CLI Hub and AI-native runtime. Transform any website, Electron app, or local binary into a standardized command-line interface. Built for AI Agents to discover, learn, and execute tools seamlessly via a unified AGENT.md integration.\n\n🚀 **你能做什么：** 命令行工具、构建 AI Agent 工作流、AI 应用。\n\n💡 **机会：** 终端效率工具、企业自动化流程、人工智能工具。关注 star 增长趋势：⭐ 6.9k，反映项目活跃度与市场需求。\n\n**#3 JimLiu/baoyu-skills**\n   ⭐ 11.6k | 🍴 1.3k | 👁 11561 watchers | TypeScript\n   🔗 https://github.com/JimLiu/baoyu-skills\n   💡 GitHub 热门项目\n\n🚀 **你能做什么：** AI 技能扩展、机器学习、构建 AI Agent 工作流。\n\n💡 **机会：** Agent 能力增强、模型训练与部署、企业自动化流程。关注 star 增长趋势：⭐ 11.6k，反映项目活跃度与市场需求。\n\n**#4 supermemoryai/supermemory**\n   ⭐ 19.2k | 🍴 1.8k | 👁 19210 watchers | TypeScript\n   🔗 https://github.com/supermemoryai/supermemory\n   💡 基于 GitHub 趋势分析：Memory engine and app that is extremely fast, scalable. The Memory API for the AI era.\n\n🚀 **你能做什么：** AI 应用、构建 AI Agent 工作流。\n\n💡 **机会：** 人工智能工具、企业自动化流程。关注 star 增长趋势：⭐ 19.2k，反映项目活跃度与市场需求。\n\n**#5 tanweai/pua**\n   ⭐ 11.9k | 🍴 628 | 👁 11947 watchers | TypeScript\n   🔗 https://github.com/tanweai/pua\n   💡 基于 GitHub 趋势分析：你是一个曾经被寄予厚望的 P8 级工程师。Anthropic 当初给你定级的时候，对你的期望是很高的。  一个agent使用的高能动性的skill。  Your AI has been placed on a PIP. 30 days to show improvement.\n\n🚀 **你能做什么：** AI 应用、构建 AI Agent 工作流、AI 工作流编排。\n\n💡 **机会：** 人工智能工具、企业自动化流程、AI Agent 平台。关注 star 增长趋势：⭐ 11.9k，反映项目活跃度与市场需求。\n\n**#6 anthropics/claude-code**\n   ⭐ 82.7k | 🍴 6.9k | 👁 82726 watchers | Shell\n   🔗 https://github.com/anthropics/claude-code\n   💡 基于 GitHub 趋势分析：Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.\n\n🚀 **你能做什么：** Claude Agent 开发、AI 工作流编排、多任务自动化。\n\n💡 **机会：** AI 编程助手集成、AI Agent 平台。关注 star 增长趋势：⭐ 82.7k，反映项目活跃度与市场需求。\n\n**#7 bjarneo/cliamp**\n   ⭐ 1.4k | 🍴 63 | 👁 1395 watchers | Go\n   🔗 https://github.com/bjarneo/cliamp\n   💡 基于 GitHub 趋势分析：cliamp - Terminal music player inspired by winamp \n\n🚀 **你能做什么：** 命令行工具。\n\n💡 **机会：** 终端效率工具。关注 star 增长趋势：⭐ 1.4k，反映项目活跃度与市场需求。\n\n───\n**语言分布：** TypeScript(4) | Python(1) | Shell(1) | Go(1)",
   "repos": [
     {
-      "rank": "11",
-      "name": "garrytan/gstack",
-      "stars": "39.7k",
-      "forks": "4.9k",
-      "lang": "TypeScript",
-      "desc": "Use Garry Tan's exact Claude Code setup: 15 opinionated tools that serve as CEO, Designer, Eng Manager, Release Manager, Doc Engineer, and QA",
-      "gh_url": "https://github.com/garrytan/gstack"
-    },
-    {
-      "rank": "12",
-      "name": "Lum1104/Understand-Anything",
-      "stars": "5.5k",
-      "forks": "423",
-      "lang": "TypeScript",
-      "desc": "Claude Code skills that turn any codebase into an interactive knowledge graph you can explore, search, and ask questions about (Multi-platform e.g., Codex are supported).",
-      "gh_url": "https://github.com/Lum1104/Understand-Anything"
-    },
-    {
-      "rank": "13",
-      "name": "NousResearch/hermes-agent",
-      "stars": "10.2k",
-      "forks": "1.3k",
+      "rank": "5",
+      "name": "mvanhorn/last30days-skill",
+      "stars": "4.8k",
+      "forks": "525",
       "lang": "Python",
-      "desc": "The agent that grows with you",
-      "gh_url": "https://github.com/NousResearch/hermes-agent"
-    },
-    {
-      "rank": "14",
-      "name": "hesreallyhim/awesome-claude-code",
-      "stars": "31k",
-      "forks": "2.2k",
-      "lang": "Python",
-      "desc": "A curated list of awesome skills, hooks, slash-commands, agent orchestrators, applications, and plugins for Claude Code by Anthropic",
-      "gh_url": "https://github.com/hesreallyhim/awesome-claude-code"
+      "desc": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "gh_url": "https://github.com/mvanhorn/last30days-skill"
     },
     {
       "rank": "15",
-      "name": "Donchitos/Claude-Code-Game-Studios",
-      "stars": "3k",
-      "forks": "398",
-      "lang": "Shell",
-      "desc": "Turn Claude Code into a full game dev studio — 48 AI agents, 36 workflow skills, and a complete coordination system mirroring real studio hierarchy.",
-      "gh_url": "https://github.com/Donchitos/Claude-Code-Game-Studios"
-    },
-    {
-      "rank": "16",
-      "name": "hsliuping/TradingAgents-CN",
-      "stars": "20.3k",
-      "forks": "4.3k",
-      "lang": "Python",
-      "desc": "基于多智能体LLM的中文金融交易框架 - TradingAgents中文增强版",
-      "gh_url": "https://github.com/hsliuping/TradingAgents-CN"
-    },
-    {
-      "rank": "17",
-      "name": "MiniMax-AI/skills",
-      "stars": "3.7k",
-      "forks": "233",
-      "lang": "C#",
-      "desc": "",
-      "gh_url": "https://github.com/MiniMax-AI/skills"
+      "name": "jackwener/opencli",
+      "stars": "6k",
+      "forks": "487",
+      "lang": "TypeScript",
+      "desc": "Make Any Website & Tool Your CLI. A universal CLI Hub and AI-native runtime. Transform any website, Electron app, or local binary into a standardized command-line interface. Built for AI Agents to discover, learn, and execute tools seamlessly via a unified AGENT.md integration.",
+      "gh_url": "https://github.com/jackwener/opencli"
     },
     {
       "rank": "18",
-      "name": "jingyaogong/minimind",
-      "stars": "42.5k",
-      "forks": "5.1k",
-      "lang": "Python",
-      "desc": "🚀🚀 「大模型」2小时完全从0训练26M的小参数GPT！🌏 Train a 26M-parameter GPT from scratch in just 2h!",
-      "gh_url": "https://github.com/jingyaogong/minimind"
+      "name": "JimLiu/baoyu-skills",
+      "stars": "11k",
+      "forks": "1.2k",
+      "lang": "TypeScript",
+      "desc": "",
+      "gh_url": "https://github.com/JimLiu/baoyu-skills"
     },
     {
       "rank": "19",
-      "name": "msitarzewski/agency-agents",
-      "stars": "61k",
-      "forks": "9.1k",
-      "lang": "Shell",
-      "desc": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
-      "gh_url": "https://github.com/msitarzewski/agency-agents"
-    },
-    {
-      "rank": "20",
-      "name": "affaan-m/everything-claude-code",
-      "stars": "102.6k",
-      "forks": "13.4k",
-      "lang": "JavaScript",
-      "desc": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-      "gh_url": "https://github.com/affaan-m/everything-claude-code"
-    },
-    {
-      "rank": "21",
-      "name": "collaborator-ai/collab-public",
-      "stars": "1.6k",
-      "forks": "119",
+      "name": "supermemoryai/supermemory",
+      "stars": "19.2k",
+      "forks": "1.8k",
       "lang": "TypeScript",
-      "desc": "Collaborator is a place to create with agents.",
-      "gh_url": "https://github.com/collaborator-ai/collab-public"
+      "desc": "Memory engine and app that is extremely fast, scalable. The Memory API for the AI era.",
+      "gh_url": "https://github.com/supermemoryai/supermemory"
     },
     {
       "rank": "22",
-      "name": "karpathy/autoresearch",
-      "stars": "50.8k",
-      "forks": "7.1k",
-      "lang": "Python",
-      "desc": "AI agents running research on single-GPU nanochat training automatically",
-      "gh_url": "https://github.com/karpathy/autoresearch"
+      "name": "tanweai/pua",
+      "stars": "11.1k",
+      "forks": "576",
+      "lang": "TypeScript",
+      "desc": "你是一个曾经被寄予厚望的 P8 级工程师。Anthropic 当初给你定级的时候，对你的期望是很高的。  一个agent使用的高能动性的skill。  Your AI has been placed on a PIP. 30 days to show improvement.",
+      "gh_url": "https://github.com/tanweai/pua"
     },
     {
       "rank": "23",
-      "name": "github/spec-kit",
-      "stars": "81.5k",
+      "name": "anthropics/claude-code",
+      "stars": "82.7k",
       "forks": "6.9k",
-      "lang": "Python",
-      "desc": "💫 Toolkit to help you get started with Spec-Driven Development",
-      "gh_url": "https://github.com/github/spec-kit"
+      "lang": "Shell",
+      "desc": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
+      "gh_url": "https://github.com/anthropics/claude-code"
     },
     {
       "rank": "24",
-      "name": "kepano/obsidian-skills",
-      "stars": "16.6k",
-      "forks": "948",
-      "lang": "",
-      "desc": "Agent skills for Obsidian. Teach your agent to use Markdown, Bases, JSON Canvas, and use the CLI.",
-      "gh_url": "https://github.com/kepano/obsidian-skills"
-    },
-    {
-      "rank": "25",
-      "name": "matt1398/claude-devtools",
-      "stars": "2.5k",
-      "forks": "175",
-      "lang": "TypeScript",
-      "desc": "",
-      "gh_url": "https://github.com/matt1398/claude-devtools"
+      "name": "bjarneo/cliamp",
+      "stars": "1.1k",
+      "forks": "56",
+      "lang": "Go",
+      "desc": "cliamp - Terminal music player inspired by winamp",
+      "gh_url": "https://github.com/bjarneo/cliamp"
     }
   ],
   "gh_data": {
-    "garrytan/gstack": {
-      "stars": 44229,
-      "forks": 5536,
-      "watchers": 44229,
-      "description": "Use Garry Tan's exact Claude Code setup: 15 opinionated tools that serve as CEO, Designer, Eng Manager, Release Manager, Doc Engineer, and QA",
-      "lang": "TypeScript",
-      "license": "MIT",
-      "topics": [],
-      "open_issues": 185,
-      "created": "2026-03-11",
-      "pushed": "2026-03-24",
-      "subscribers": 255
-    },
-    "Lum1104/Understand-Anything": {
-      "stars": 5781,
-      "forks": 447,
-      "watchers": 5781,
-      "description": "Claude Code skills that turn any codebase into an interactive knowledge graph you can explore, search, and ask questions about (Multi-platform e.g., Codex are supported).",
-      "lang": "TypeScript",
-      "license": "MIT",
-      "topics": [
-        "claude-code",
-        "claude-skills",
-        "codex",
-        "codex-skills",
-        "knowledge-graph",
-        "opencode-skills",
-        "understandcode"
-      ],
-      "open_issues": 10,
-      "created": "2026-03-15",
-      "pushed": "2026-03-24",
-      "subscribers": 27
-    },
-    "NousResearch/hermes-agent": {
-      "stars": 12159,
-      "forks": 1465,
-      "watchers": 12159,
-      "description": "The agent that grows with you",
+    "mvanhorn/last30days-skill": {
+      "stars": 7652,
+      "forks": 716,
+      "watchers": 7652,
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
       "lang": "Python",
       "license": "MIT",
       "topics": [
-        "ai",
-        "ai-agent",
-        "ai-agents",
-        "anthropic",
-        "chatgpt",
+        "ai-prompts",
+        "ai-skill",
+        "bluesky",
         "claude",
         "claude-code",
-        "clawdbot"
+        "clawhub",
+        "deep-research",
+        "hackernews"
       ],
-      "open_issues": 606,
-      "created": "2025-07-22",
+      "open_issues": 31,
+      "created": "2026-01-23",
       "pushed": "2026-03-24",
-      "subscribers": 54
+      "subscribers": 50
     },
-    "hesreallyhim/awesome-claude-code": {
-      "stars": 31538,
-      "forks": 2194,
-      "watchers": 31538,
-      "description": "A curated list of awesome skills, hooks, slash-commands, agent orchestrators, applications, and plugins for Claude Code by Anthropic",
-      "lang": "Python",
-      "license": "NOASSERTION",
-      "topics": [
-        "agent-skills",
-        "agentic-code",
-        "agentic-coding",
-        "ai-workflow-optimization",
-        "ai-workflows",
-        "anthropic",
-        "anthropic-claude",
-        "awesome"
-      ],
-      "open_issues": 101,
-      "created": "2025-04-19",
-      "pushed": "2026-03-24",
-      "subscribers": 232
-    },
-    "Donchitos/Claude-Code-Game-Studios": {
-      "stars": 3797,
-      "forks": 511,
-      "watchers": 3797,
-      "description": "Turn Claude Code into a full game dev studio — 48 AI agents, 36 workflow skills, and a complete coordination system mirroring real studio hierarchy.",
-      "lang": "Shell",
-      "license": "MIT",
-      "topics": [
-        "ai-agents",
-        "ai-assisted-development",
-        "anthropic",
-        "claude",
-        "claude-code",
-        "game-design",
-        "game-development",
-        "gamedev"
-      ],
-      "open_issues": 0,
-      "created": "2026-02-12",
-      "pushed": "2026-03-09",
-      "subscribers": 44
-    },
-    "hsliuping/TradingAgents-CN": {
-      "stars": 20782,
-      "forks": 4342,
-      "watchers": 20782,
-      "description": "基于多智能体LLM的中文金融交易框架 - TradingAgents中文增强版",
-      "lang": "Python",
-      "license": "NOASSERTION",
-      "topics": [],
-      "open_issues": 199,
-      "created": "2025-06-26",
-      "pushed": "2026-02-14",
-      "subscribers": 200
-    },
-    "MiniMax-AI/skills": {
-      "stars": 3790,
-      "forks": 241,
-      "watchers": 3790,
-      "description": "",
-      "lang": "C#",
-      "license": "MIT",
-      "topics": [],
-      "open_issues": 7,
-      "created": "2026-03-17",
-      "pushed": "2026-03-24",
-      "subscribers": 15
-    },
-    "jingyaogong/minimind": {
-      "stars": 43166,
-      "forks": 5184,
-      "watchers": 43166,
-      "description": "🚀🚀 「大模型」2小时完全从0训练26M的小参数GPT！🌏 Train a 26M-parameter GPT from scratch in just 2h!",
-      "lang": "Python",
+    "jackwener/opencli": {
+      "stars": 6891,
+      "forks": 552,
+      "watchers": 6891,
+      "description": "Make Any Website & Tool Your CLI. A universal CLI Hub and AI-native runtime. Transform any website, Electron app, or local binary into a standardized command-line interface. Built for AI Agents to discover, learn, and execute tools seamlessly via a unified AGENT.md integration.",
+      "lang": "TypeScript",
       "license": "Apache-2.0",
       "topics": [
-        "artificial-intelligence",
-        "large-language-model"
+        "ai-agent",
+        "ai-agents",
+        "ai-tools",
+        "cli"
       ],
-      "open_issues": 37,
-      "created": "2024-07-27",
-      "pushed": "2026-03-24",
-      "subscribers": 224
+      "open_issues": 55,
+      "created": "2026-03-14",
+      "pushed": "2026-03-25",
+      "subscribers": 15
     },
-    "msitarzewski/agency-agents": {
-      "stars": 61335,
-      "forks": 9201,
-      "watchers": 61335,
-      "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
-      "lang": "Shell",
-      "license": "MIT",
-      "topics": [],
-      "open_issues": 104,
-      "created": "2025-10-13",
-      "pushed": "2026-03-15",
-      "subscribers": 496
+    "JimLiu/baoyu-skills": {
+      "stars": 11561,
+      "forks": 1300,
+      "watchers": 11561,
+      "description": "",
+      "lang": "TypeScript",
+      "license": "无",
+      "topics": [
+        "agent-skills",
+        "claude-skills",
+        "codex-skills",
+        "openclaw-skills"
+      ],
+      "open_issues": 1,
+      "created": "2026-01-13",
+      "pushed": "2026-03-25",
+      "subscribers": 66
     },
-    "affaan-m/everything-claude-code": {
-      "stars": 103920,
-      "forks": 13514,
-      "watchers": 103920,
-      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-      "lang": "JavaScript",
+    "supermemoryai/supermemory": {
+      "stars": 19210,
+      "forks": 1810,
+      "watchers": 19210,
+      "description": "Memory engine and app that is extremely fast, scalable. The Memory API for the AI era.",
+      "lang": "TypeScript",
       "license": "MIT",
       "topics": [
-        "ai-agents",
-        "anthropic",
-        "claude",
-        "claude-code",
-        "developer-tools",
-        "llm",
-        "mcp",
-        "productivity"
+        "agent-memory",
+        "ai-memory",
+        "cloudflare-kv",
+        "cloudflare-pages",
+        "cloudflare-workers",
+        "drizzle-orm",
+        "memory",
+        "postgres"
       ],
-      "open_issues": 119,
-      "created": "2026-01-18",
-      "pushed": "2026-03-24",
-      "subscribers": 551
+      "open_issues": 22,
+      "created": "2024-02-27",
+      "pushed": "2026-03-25",
+      "subscribers": 81
     },
-    "collaborator-ai/collab-public": {
-      "stars": 1594,
-      "forks": 119,
-      "watchers": 1594,
-      "description": "Collaborator is a place to create with agents.",
+    "tanweai/pua": {
+      "stars": 11947,
+      "forks": 628,
+      "watchers": 11947,
+      "description": "你是一个曾经被寄予厚望的 P8 级工程师。Anthropic 当初给你定级的时候，对你的期望是很高的。  一个agent使用的高能动性的skill。  Your AI has been placed on a PIP. 30 days to show improvement.",
       "lang": "TypeScript",
-      "license": "NOASSERTION",
-      "topics": [],
-      "open_issues": 39,
-      "created": "2026-03-15",
-      "pushed": "2026-03-24",
-      "subscribers": 9
+      "license": "无",
+      "topics": [
+        "agency",
+        "agent",
+        "pip",
+        "pua"
+      ],
+      "open_issues": 12,
+      "created": "2026-03-08",
+      "pushed": "2026-03-25",
+      "subscribers": 25
     },
-    "karpathy/autoresearch": {
-      "stars": 53631,
-      "forks": 7460,
-      "watchers": 53631,
-      "description": "AI agents running research on single-GPU nanochat training automatically",
-      "lang": "Python",
+    "anthropics/claude-code": {
+      "stars": 82726,
+      "forks": 6934,
+      "watchers": 82726,
+      "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
+      "lang": "Shell",
       "license": "无",
       "topics": [],
-      "open_issues": 156,
-      "created": "2026-03-06",
-      "pushed": "2026-03-21",
-      "subscribers": 435
+      "open_issues": 7813,
+      "created": "2025-02-22",
+      "pushed": "2026-03-26",
+      "subscribers": 520
     },
-    "github/spec-kit": {
-      "stars": 81774,
-      "forks": 6978,
-      "watchers": 81774,
-      "description": "💫 Toolkit to help you get started with Spec-Driven Development",
-      "lang": "Python",
+    "bjarneo/cliamp": {
+      "stars": 1395,
+      "forks": 63,
+      "watchers": 1395,
+      "description": "cliamp - Terminal music player inspired by winamp ",
+      "lang": "Go",
       "license": "MIT",
       "topics": [
-        "ai",
-        "copilot",
-        "development",
-        "engineering",
-        "prd",
-        "spec",
-        "spec-driven"
+        "cliamp",
+        "icecast",
+        "icecast-player",
+        "m3u",
+        "music",
+        "music-player",
+        "navidrome",
+        "navidrome-client"
       ],
-      "open_issues": 628,
-      "created": "2025-08-21",
-      "pushed": "2026-03-24",
-      "subscribers": 501
-    },
-    "kepano/obsidian-skills": {
-      "stars": 16759,
-      "forks": 952,
-      "watchers": 16759,
-      "description": "Agent skills for Obsidian. Teach your agent to use Markdown, Bases, JSON Canvas, and use the CLI.",
-      "lang": "",
-      "license": "MIT",
-      "topics": [
-        "claude",
-        "clawdbot",
-        "cli",
-        "codex",
-        "defuddle",
-        "obsidian",
-        "openclaw",
-        "opencode"
-      ],
-      "open_issues": 16,
-      "created": "2026-01-02",
-      "pushed": "2026-03-02",
-      "subscribers": 118
-    },
-    "matt1398/claude-devtools": {
-      "stars": 2541,
-      "forks": 175,
-      "watchers": 2541,
-      "description": "The missing DevTools for Claude Code — inspect every tool call, subagent, and token like a browser inspector",
-      "lang": "TypeScript",
-      "license": "MIT",
-      "topics": [
-        "ai",
-        "ai-tools",
-        "claude",
-        "claude-code",
-        "desktop-app",
-        "developer-tools",
-        "electron",
-        "typescript"
-      ],
-      "open_issues": 11,
-      "created": "2026-02-07",
-      "pushed": "2026-03-23",
-      "subscribers": 6
+      "open_issues": 27,
+      "created": "2026-02-24",
+      "pushed": "2026-03-25",
+      "subscribers": 13
     }
   },
-  "ts": "2026-03-24T14:45:48.839996+00:00"
+  "ts": "2026-03-26T01:00:43.378472+00:00"
 }

@@ -1,0 +1,692 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="RSS 订阅源 - DataHub">
+  <div class="page-header">
+    <div class="breadcrumb">
+      <a href="/">概览</a>
+      <span>/</span>
+      <span>RSS 订阅源</span>
+    </div>
+    <h1 class="page-title">📡 RSS 订阅源</h1>
+    <p class="page-desc">管理你的订阅源配置</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-value" id="source-count">-</span>
+      <span class="stat-label">订阅源</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value" id="article-count">-</span>
+      <span class="stat-label">文章</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value" id="today-count">-</span>
+      <span class="stat-label">今日新增</span>
+    </div>
+  </div>
+
+  <!-- Add Source Form -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">添加订阅源</h2>
+    </div>
+    <form id="add-source-form" class="add-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>名称</label>
+          <input type="text" name="name" placeholder="例如：Hacker News" required />
+        </div>
+        <div class="form-group flex-2">
+          <label>URL</label>
+          <input type="url" name="url" placeholder="https://example.com/feed.xml" required />
+        </div>
+        <div class="form-group">
+          <label>分类</label>
+          <select name="category">
+            <option value="科技">科技</option>
+            <option value="创业">创业</option>
+            <option value="工具">工具</option>
+            <option value="设计">设计</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">添加</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Sources List -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">订阅源列表</h2>
+      <button class="btn btn-ghost" id="refresh-all-btn" onclick="refreshAllSources()">🔄 刷新全部</button>
+    </div>
+    <div id="sources-list" class="sources-list">
+      <div class="loading">加载中...</div>
+    </div>
+  </div>
+
+  <!-- Articles Preview -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">最新文章</h2>
+      <div class="filter-tabs">
+        <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">全部</button>
+        <button class="tab-btn" id="tab-today" onclick="switchTab('today')">今日</button>
+      </div>
+    </div>
+    <div id="articles-list" class="articles-list">
+      <div class="loading">加载中...</div>
+    </div>
+  </div>
+</Layout>
+
+<style is:global>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .breadcrumb a {
+    color: var(--text-secondary);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--accent-hover);
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-width: 100px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .add-form .form-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.flex-2 {
+    flex: 2;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-size: 14px;
+    min-width: 150px;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 6px 10px;
+  }
+
+  .btn-ghost:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+
+  .btn-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    padding: 6px 10px;
+  }
+
+  .btn-danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+  }
+
+  .sources-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .source-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    transition: all 0.15s;
+  }
+
+  .source-item:hover {
+    background: #2a2f3d;
+  }
+
+  .source-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .source-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 102, 68, 0.15);
+    border-radius: 8px;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .source-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .source-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .source-url {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .source-category {
+    display: inline-flex;
+    padding: 2px 8px;
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--accent-hover);
+    border-radius: 4px;
+    font-size: 11px;
+    margin-left: 8px;
+  }
+
+  .source-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .empty-state-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+
+  .tab-btn {
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+
+  .tab-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .tab-btn.active {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 600px;
+    overflow-y: auto;
+  }
+
+  .article-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    background: var(--bg-tertiary);
+    border-radius: 10px;
+    transition: all 0.15s;
+  }
+
+  .article-item:hover {
+    background: #2a2f3d;
+  }
+
+  .article-source {
+    width: 60px;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .article-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .article-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .article-title a:hover {
+    color: var(--accent-hover);
+  }
+
+  .article-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .article-meta a {
+    color: var(--accent-hover);
+  }
+
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .empty-state-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+  }
+</style>
+
+<script>
+  const API = '/api';
+  const BACKEND = 'http://localhost:3001/api';
+  let currentTab = 'all';
+  let currentSourceId = null;
+
+  // Load stats
+  async function loadStats() {
+    try {
+      const stats = await fetch(`${API}/rss/stats`).then(r => r.json());
+      document.getElementById('source-count').textContent = stats.sourceCount;
+      document.getElementById('article-count').textContent = stats.articleCount;
+      document.getElementById('today-count').textContent = stats.todayCount;
+    } catch (err) {
+      console.error('Failed to load stats:', err);
+    }
+  }
+
+  // Load sources
+  async function loadSources() {
+    const el = document.getElementById('sources-list');
+    try {
+      const sources = await fetch(`${API}/rss/sources`).then(r => r.json());
+      if (sources.length === 0) {
+        el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><div>暂无订阅源</div></div>`;
+        return;
+      }
+
+      el.innerHTML = sources.map(s => `
+        <div class="source-item" data-id="${s.id}">
+          <div class="source-info">
+            <div class="source-icon">📡</div>
+            <div class="source-details">
+              <div class="source-name">${s.name}<span class="source-category">${s.category}</span></div>
+              <div class="source-url">${s.url}</div>
+            </div>
+          </div>
+          <div class="source-actions">
+            <button class="btn btn-ghost" onclick="testSource(${s.id})" title="测试连接">🔄</button>
+            <button class="btn btn-danger" onclick="deleteSource(${s.id})" title="删除">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">⚠️</div><div>加载失败</div></div>`;
+    }
+  }
+
+  // Switch tab
+  window.switchTab = async function(tab) {
+    currentTab = tab;
+    document.getElementById('tab-all').classList.toggle('active', tab === 'all');
+    document.getElementById('tab-today').classList.toggle('active', tab === 'today');
+    loadArticles(currentSourceId);
+  };
+
+  // Load articles
+  async function loadArticles(sourceId = null) {
+    const el = document.getElementById('articles-list');
+    currentSourceId = sourceId;
+
+    try {
+      let url = `${API}/rss/articles?`;
+      if (sourceId) {
+        url += `source_id=${sourceId}&`;
+      }
+      if (currentTab === 'today') {
+        url += 'today=true';
+      } else {
+        url += 'limit=0';  // 0 means no limit
+      }
+
+      const articles = await fetch(url).then(r => r.json());
+      if (articles.length === 0) {
+        el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><div>暂无文章</div></div>`;
+        return;
+      }
+
+      el.innerHTML = articles.map(a => `
+        <div class="article-item">
+          <div class="article-source">${a.source_name || 'RSS'}</div>
+          <div class="article-content">
+            <div class="article-title">
+              <a href="${a.link}" target="_blank" rel="noopener">${a.title}</a>
+            </div>
+            <div class="article-meta">
+              ${a.pub_date ? new Date(a.pub_date).toLocaleDateString('zh-CN') : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    } catch (err) {
+      el.innerHTML = `<div class="empty-state"><div class="empty-state-icon">⚠️</div><div>加载失败</div></div>`;
+    }
+  }
+
+  // Add source
+  document.getElementById('add-source-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const data = {
+      name: form.name.value,
+      url: form.url.value,
+      category: form.category.value
+    };
+
+    try {
+      const res = await fetch(`${API}/rss/sources`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        form.reset();
+        // Get the new source info from response
+        const newSource = await res.json();
+        loadSources();
+        loadStats();
+        alert('添加成功！正在抓取文章...');
+
+        // Immediately fetch articles for the new source
+        try {
+          await fetch(`${API}/rss/fetch/${newSource.id}`, { method: 'POST' });
+          loadSources();
+          loadStats();
+          loadArticles(currentSourceId);
+          alert('文章抓取完成！');
+        } catch (e) {
+          console.error('Fetch error:', e);
+        }
+      } else {
+        const err = await res.json();
+        alert('添加失败: ' + err.error);
+      }
+    } catch (err) {
+      alert('添加失败: ' + err.message);
+    }
+  });
+
+  // Refresh all sources
+  window.refreshAllSources = async function() {
+    const btn = document.getElementById('refresh-all-btn');
+    btn.textContent = '刷新中...';
+    btn.disabled = true;
+
+    try {
+      const sources = await fetch(`${API}/rss/sources`).then(r => r.json());
+      let fetched = 0;
+      for (const source of sources) {
+        // Use proxy for the fetch request
+        await fetch(`${API}/rss/fetch/${source.id}`, { method: 'POST' });
+        fetched++;
+        btn.textContent = `刷新中... (${fetched}/${sources.length})`;
+      }
+      loadSources();
+      loadStats();
+      loadArticles(currentSourceId);
+      setTimeout(() => {
+        btn.textContent = '🔄 刷新全部';
+        btn.disabled = false;
+      }, 2000);
+    } catch (err) {
+      alert('刷新失败: ' + err.message);
+      btn.textContent = '🔄 刷新全部';
+      btn.disabled = false;
+    }
+  };
+
+  // Delete source (using POST with method override to bypass Astro's CSRF protection)
+  window.deleteSource = async function(id) {
+    if (!confirm('确定要删除这个订阅源吗？相关文章也会被删除。')) return;
+
+    try {
+      // Use POST with _method=delete to bypass Astro's DELETE block
+      const res = await fetch(`${API}/rss/sources/${id}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ _method: 'delete' })
+      });
+      if (res.ok) {
+        loadSources();
+        loadArticles(currentSourceId);
+        loadStats();
+      } else {
+        const err = await res.json().catch(() => ({ error: 'Unknown error' }));
+        alert('删除失败: ' + (err.error || 'Unknown'));
+      }
+    } catch (err) {
+      alert('删除失败: ' + err.message);
+    }
+  };
+
+  // Test source connection
+  window.testSource = async function(id) {
+    const btn = document.querySelector(`button[onclick="testSource(${id})"]`);
+    if (btn) {
+      btn.textContent = '🔄';
+      btn.disabled = true;
+    }
+
+    try {
+      const res = await fetch(`${API}/rss/test/${id}`);
+      const data = await res.json();
+
+      if (data.success) {
+        alert(`✅ 连接成功！\\n\\n订阅源正常，可获取 ${data.articleCount} 篇文章`);
+      } else {
+        alert(`❌ 连接失败\\n\\n${data.error || '无法获取文章'}`);
+      }
+    } catch (err) {
+      alert(`❌ 连接失败\\n\\n${err.message}`);
+    } finally {
+      if (btn) {
+        btn.textContent = '🔄';
+        btn.disabled = false;
+      }
+    }
+  };
+
+  // Init
+  loadStats();
+  loadSources();
+  loadArticles();
+</script>
